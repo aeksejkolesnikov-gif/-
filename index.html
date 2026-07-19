@@ -1,0 +1,4383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0D1114" />
+<title>СибФасадМаркет — Фасадные панели, сайдинг и монтаж в Новосибирске</title>
+<meta name="description" content="Продажа и профессиональный монтаж фасадных панелей, сайдинга, плитки, софитов и водосточных систем в Новосибирске и НСО. Более 250 объектов. Гарантия на монтаж 1 год. Бесплатный замер за 24 часа." />
+<meta property="og:title" content="СибФасадМаркет — Фасады с сибирским характером" />
+<meta property="og:description" content="Продажа и монтаж фасадных материалов в Новосибирске. Гарантия на монтаж 1 год." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'><path d='M3 12 L14 3 L25 12 M6 17 H22 M6 22 H22' stroke='%23B85B3A' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+
+<style>
+/* ============================================================
+   DESIGN TOKENS — СибФасадМаркет
+   Premium industrial, editorial, Siberian character
+   ============================================================ */
+:root {
+  /* Color — Siberian palette */
+  --ink: #0D1114;
+  --ink-2: #171B1F;
+  --ink-3: #22272B;
+  --stone: #3A4046;
+  --stone-2: #656B70;
+  --stone-3: #9AA0A4;
+
+  --paper: #F4EFE7;
+  --paper-2: #EBE4D5;
+  --paper-3: #DFD6C3;
+  --mist: #E8E2D5;
+
+  --terra: #B85B3A;
+  --terra-dark: #8B3A1F;
+  --terra-light: #D67A56;
+  --terra-tint: rgba(184, 91, 58, 0.10);
+
+  --line: rgba(13, 17, 20, 0.08);
+  --line-strong: rgba(13, 17, 20, 0.14);
+  --line-dark: rgba(244, 239, 231, 0.10);
+  --line-dark-strong: rgba(244, 239, 231, 0.20);
+
+  --success: #3B7A4A;
+  --danger: #B54A3A;
+
+  /* Typography */
+  --font-display: "Playfair Display", "Times New Roman", serif;
+  --font-body: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Fluid type scale */
+  --fs-display-1: clamp(2.75rem, 6vw, 5.5rem);
+  --fs-display-2: clamp(2.25rem, 4.5vw, 4rem);
+  --fs-h1: clamp(2rem, 4vw, 3.25rem);
+  --fs-h2: clamp(1.5rem, 2.5vw, 2rem);
+  --fs-h3: clamp(1.15rem, 1.6vw, 1.375rem);
+  --fs-body: 1rem;
+  --fs-body-lg: 1.125rem;
+  --fs-small: 0.875rem;
+  --fs-xs: 0.75rem;
+
+  /* Spacing — 4/8 rhythm */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --sp-10: 128px;
+  --sp-11: 160px;
+
+  /* Radii */
+  --r-xs: 3px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 18px;
+  --r-xl: 28px;
+  --r-round: 999px;
+
+  /* Elevation */
+  --sh-1: 0 1px 2px rgba(13,17,20,0.04), 0 2px 6px rgba(13,17,20,0.05);
+  --sh-2: 0 6px 12px rgba(13,17,20,0.06), 0 12px 32px rgba(13,17,20,0.08);
+  --sh-3: 0 12px 24px rgba(13,17,20,0.10), 0 24px 60px rgba(13,17,20,0.14);
+  --sh-inset: inset 0 0 0 1px var(--line);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 0.85, 0);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur-base: 300ms;
+  --dur-slow: 500ms;
+
+  /* Layout */
+  --container-max: 1440px;
+  --container-px: clamp(20px, 4vw, 64px);
+  --nav-h: 76px;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+img, svg, video { display: block; max-width: 100%; height: auto; }
+img { object-fit: cover; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+input, textarea, select { font: inherit; color: inherit; }
+h1, h2, h3, h4, h5, h6 { margin: 0; font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+:focus-visible { outline: 2px solid var(--terra); outline-offset: 3px; border-radius: var(--r-xs); }
+::selection { background: var(--terra); color: #fff; }
+
+/* ============================================================
+   LAYOUT UTILITIES
+   ============================================================ */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-px);
+}
+
+.section {
+  padding: var(--sp-10) 0;
+}
+@media (max-width: 768px) {
+  .section { padding: var(--sp-8) 0; }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--terra);
+}
+.eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: var(--terra);
+}
+.section-head { max-width: 720px; margin-bottom: var(--sp-8); }
+.section-head h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-display-2);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-top: var(--sp-4);
+  line-height: 1.05;
+}
+.section-head p {
+  font-size: var(--fs-body-lg);
+  color: var(--stone);
+  margin-top: var(--sp-4);
+  max-width: 60ch;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 52px;
+  padding: 0 var(--sp-6);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border-radius: var(--r-round);
+  border: 1px solid transparent;
+  transition: transform var(--dur-fast) var(--ease-out),
+              background var(--dur-base) var(--ease-out),
+              color var(--dur-base) var(--ease-out),
+              border-color var(--dur-base) var(--ease-out);
+  cursor: pointer;
+  white-space: nowrap;
+  text-align: center;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn svg { width: 18px; height: 18px; }
+.btn-primary {
+  background: var(--terra);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--terra-dark); }
+.btn-outline-light {
+  background: transparent;
+  color: var(--paper);
+  border-color: rgba(244, 239, 231, 0.28);
+}
+.btn-outline-light:hover {
+  background: rgba(244, 239, 231, 0.06);
+  border-color: rgba(244, 239, 231, 0.55);
+}
+.btn-outline-dark {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.btn-outline-dark:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  min-height: 40px;
+  padding: 0 var(--sp-4);
+}
+.btn-ghost:hover { color: var(--terra); }
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-weight: 600;
+  font-size: var(--fs-body);
+  color: var(--ink);
+  transition: color var(--dur-base) var(--ease-out);
+}
+.link-arrow svg { transition: transform var(--dur-base) var(--ease-out); }
+.link-arrow:hover { color: var(--terra); }
+.link-arrow:hover svg { transform: translateX(4px); }
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  transition: background var(--dur-base) var(--ease-out),
+              backdrop-filter var(--dur-base) var(--ease-out),
+              border-color var(--dur-base) var(--ease-out);
+  border-bottom: 1px solid transparent;
+}
+.nav.on-dark { color: var(--paper); }
+.nav.scrolled {
+  background: rgba(244, 239, 231, 0.88);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  color: var(--ink);
+  border-bottom-color: var(--line);
+}
+.nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-6);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  color: inherit;
+  font-weight: 700;
+}
+.brand-mark {
+  width: 32px; height: 32px;
+  color: var(--terra);
+}
+.brand-name {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.brand-name-1 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.brand-name-2 {
+  font-size: 0.6875rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 500;
+  opacity: 0.7;
+  margin-top: 2px;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6);
+}
+.nav-menu a {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  padding: var(--sp-2) 0;
+  position: relative;
+  transition: color var(--dur-base) var(--ease-out);
+}
+.nav-menu a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 100%;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transition: right var(--dur-base) var(--ease-out);
+}
+.nav-menu a:hover::after { right: 0; }
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+}
+.nav-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  letter-spacing: -0.005em;
+}
+.nav-phone svg { width: 16px; height: 16px; opacity: 0.7; }
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 var(--sp-5);
+  border-radius: var(--r-round);
+  background: var(--terra);
+  color: #fff;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  transition: background var(--dur-base) var(--ease-out);
+}
+.nav-cta:hover { background: var(--terra-dark); }
+
+.nav-burger {
+  display: none;
+  width: 44px; height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-round);
+  border: 1px solid rgba(244,239,231,0.24);
+}
+.nav.scrolled .nav-burger { border-color: var(--line-strong); }
+.nav-burger span {
+  width: 18px; height: 1.5px;
+  background: currentColor;
+  position: relative;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.nav-burger span::before, .nav-burger span::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.nav-burger span::before { top: -6px; }
+.nav-burger span::after { top: 6px; }
+.nav-burger[aria-expanded="true"] span { background: transparent; }
+.nav-burger[aria-expanded="true"] span::before { transform: translateY(6px) rotate(45deg); }
+.nav-burger[aria-expanded="true"] span::after { transform: translateY(-6px) rotate(-45deg); }
+
+@media (max-width: 1024px) {
+  .nav-menu { display: none; }
+  .nav-phone { display: none; }
+}
+@media (max-width: 768px) {
+  .nav-burger { display: inline-flex; }
+  .nav-cta { display: none; }
+}
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  background: var(--ink);
+  color: var(--paper);
+  z-index: 99;
+  padding: calc(var(--nav-h) + var(--sp-6)) var(--container-px) var(--sp-6);
+  transform: translateY(-100%);
+  transition: transform var(--dur-slow) var(--ease-out);
+  overflow-y: auto;
+  display: none;
+}
+.mobile-menu.open { transform: translateY(0); }
+.mobile-menu-list a {
+  display: block;
+  padding: var(--sp-4) 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  border-bottom: 1px solid var(--line-dark);
+}
+.mobile-menu-foot {
+  margin-top: var(--sp-6);
+  padding-top: var(--sp-6);
+  border-top: 1px solid var(--line-dark);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+@media (max-width: 768px) {
+  .mobile-menu { display: block; }
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--paper);
+  padding-top: var(--nav-h);
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(1200px 600px at 80% 20%, rgba(184,91,58,0.18), transparent 60%),
+    radial-gradient(1000px 500px at 20% 80%, rgba(20,30,40,0.7), transparent 60%),
+    linear-gradient(140deg, #0A0E11 0%, #14181C 40%, #1C2126 100%);
+}
+.hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(1200px 700px at 85% 30%, rgba(184,91,58,0.14), transparent 55%),
+    radial-gradient(900px 600px at 15% 80%, rgba(75,45,25,0.35), transparent 60%),
+    linear-gradient(160deg, #14100D 0%, #1E1712 40%, #2B211B 100%);
+}
+.hero-image::after {
+  content: "";
+  position: absolute;
+  left: -10%;
+  top: 10%;
+  width: 4px;
+  height: 90%;
+  background: linear-gradient(180deg, transparent, var(--terra), transparent);
+  opacity: 0.4;
+  transform: rotate(6deg);
+}
+
+/* Snow effect — 3 layers of drifting snowflakes */
+.hero-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hero-snow::before,
+.hero-snow::after,
+.hero-snow-mid {
+  content: "";
+  position: absolute;
+  inset: -50% 0 -50% 0;
+  background-repeat: repeat;
+  opacity: 0.7;
+  animation: snowfall linear infinite;
+}
+.hero-snow::before {
+  background-image:
+    radial-gradient(4px 4px at 12% 8%, rgba(255,255,255,0.90), transparent 65%),
+    radial-gradient(3px 3px at 78% 18%, rgba(255,255,255,0.80), transparent 65%),
+    radial-gradient(4px 4px at 34% 42%, rgba(255,255,255,0.85), transparent 65%),
+    radial-gradient(3px 3px at 60% 68%, rgba(255,255,255,0.75), transparent 65%),
+    radial-gradient(4px 4px at 89% 84%, rgba(255,255,255,0.85), transparent 65%),
+    radial-gradient(3px 3px at 4% 92%, rgba(255,255,255,0.80), transparent 65%),
+    radial-gradient(2.5px 2.5px at 46% 12%, rgba(255,255,255,0.60), transparent 65%),
+    radial-gradient(2.5px 2.5px at 22% 56%, rgba(255,255,255,0.70), transparent 65%),
+    radial-gradient(2.5px 2.5px at 71% 34%, rgba(255,255,255,0.60), transparent 65%);
+  background-size: 100% 100%;
+  animation-duration: 32s;
+  animation-name: snowfallFar;
+  opacity: 0.65;
+}
+.hero-snow-mid {
+  background-image:
+    radial-gradient(6px 6px at 14% 20%, rgba(255,255,255,0.95), transparent 60%),
+    radial-gradient(5px 5px at 68% 8%, rgba(255,255,255,0.90), transparent 60%),
+    radial-gradient(6px 6px at 42% 55%, rgba(255,255,255,0.90), transparent 60%),
+    radial-gradient(5px 5px at 82% 44%, rgba(255,255,255,0.80), transparent 60%),
+    radial-gradient(6px 6px at 6% 70%, rgba(255,255,255,0.90), transparent 60%),
+    radial-gradient(5px 5px at 55% 88%, rgba(255,255,255,0.85), transparent 60%),
+    radial-gradient(4px 4px at 92% 24%, rgba(255,255,255,0.75), transparent 60%),
+    radial-gradient(5px 5px at 32% 76%, rgba(255,255,255,0.85), transparent 60%),
+    radial-gradient(4px 4px at 76% 62%, rgba(255,255,255,0.80), transparent 60%);
+  background-size: 100% 100%;
+  animation-duration: 22s;
+  animation-name: snowfallMid;
+}
+.hero-snow::after {
+  background-image:
+    radial-gradient(9px 9px at 24% 14%, rgba(255,255,255,0.98), transparent 55%),
+    radial-gradient(8px 8px at 76% 32%, rgba(255,255,255,0.94), transparent 55%),
+    radial-gradient(9px 9px at 52% 68%, rgba(255,255,255,0.96), transparent 55%),
+    radial-gradient(7px 7px at 10% 88%, rgba(255,255,255,0.88), transparent 55%),
+    radial-gradient(9px 9px at 88% 78%, rgba(255,255,255,0.92), transparent 55%),
+    radial-gradient(8px 8px at 38% 30%, rgba(255,255,255,0.90), transparent 55%),
+    radial-gradient(7px 7px at 62% 52%, rgba(255,255,255,0.88), transparent 55%);
+  background-size: 100% 100%;
+  animation-duration: 14s;
+  animation-name: snowfallNear;
+  filter: blur(0.6px);
+}
+@keyframes snowfallFar {
+  0%   { transform: translateY(-20%) translateX(0); }
+  100% { transform: translateY(20%) translateX(-30px); }
+}
+@keyframes snowfallMid {
+  0%   { transform: translateY(-20%) translateX(0); }
+  100% { transform: translateY(20%) translateX(-50px); }
+}
+@keyframes snowfallNear {
+  0%   { transform: translateY(-20%) translateX(0); }
+  100% { transform: translateY(20%) translateX(-80px); }
+}
+
+/* Video card, positioned to the right of the headline */
+.hero-video-wrap {
+  position: absolute;
+  right: 3%;
+  top: 52%;
+  transform: translateY(-50%);
+  width: min(52%, 780px);
+  aspect-ratio: 1104/816;
+  z-index: 1;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow:
+    0 30px 90px rgba(0,0,0,0.5),
+    0 12px 32px rgba(0,0,0,0.35),
+    0 0 0 1px rgba(184,91,58,0.18),
+    inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+.hero-video-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.hero-video-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(13,10,8,0.35) 100%);
+  pointer-events: none;
+}
+@media (max-width: 900px) {
+  .hero-video-wrap {
+    position: relative;
+    right: auto;
+    top: auto;
+    transform: none;
+    width: 100%;
+    margin-top: var(--sp-6);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-snow::before,
+  .hero-snow::after,
+  .hero-snow-mid { animation: none !important; }
+}
+.hero-inner {
+  min-height: calc(100vh - var(--nav-h));
+  min-height: calc(100dvh - var(--nav-h));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: var(--sp-5);
+  padding-bottom: var(--sp-8);
+  gap: var(--sp-6);
+}
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--sp-6);
+  color: rgba(244,239,231,0.7);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  position: relative;
+  z-index: 2;
+}
+.hero-top-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+.hero-top-item strong {
+  color: var(--paper);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  letter-spacing: 0;
+  text-transform: none;
+  font-family: var(--font-display);
+}
+.hero-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  align-items: flex-start;
+}
+@media (min-width: 900px) {
+  .hero-body {
+    max-width: 44%;
+  }
+}
+@media (min-width: 1400px) {
+  .hero-body {
+    max-width: 42%;
+  }
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-display-1);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--paper);
+  max-width: 14ch;
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 4px 24px rgba(0,0,0,0.35);
+}
+.hero-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--terra-light);
+}
+.hero-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  padding-bottom: var(--sp-2);
+  position: relative;
+  z-index: 2;
+}
+.hero-sub {
+  font-size: var(--fs-body-lg);
+  color: rgba(244,239,231,0.82);
+  max-width: 40ch;
+  line-height: 1.55;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-2);
+}
+.hero-scroll {
+  position: absolute;
+  right: var(--container-px);
+  bottom: var(--sp-6);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  color: rgba(244,239,231,0.65);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.hero-scroll-line {
+  width: 1px;
+  height: 60px;
+  background: currentColor;
+  position: relative;
+  overflow: hidden;
+}
+.hero-scroll-line::after {
+  content: "";
+  position: absolute;
+  top: -60%; left: 0;
+  width: 100%; height: 60%;
+  background: var(--paper);
+  animation: scrollDot 2.5s var(--ease-inout) infinite;
+}
+@keyframes scrollDot {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(200%); }
+}
+@media (max-width: 768px) {
+  .hero-scroll { display: none; }
+  .hero-top { flex-wrap: wrap; gap: var(--sp-4); font-size: 10px; }
+}
+
+/* ============================================================
+   STATS
+   ============================================================ */
+.stats {
+  background: var(--ink);
+  color: var(--paper);
+  padding: var(--sp-8) 0;
+  border-bottom: 1px solid var(--line-dark);
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-6);
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-4) 0;
+  border-left: 1px solid var(--line-dark);
+  padding-left: var(--sp-5);
+}
+.stat:first-child { border-left: 0; padding-left: 0; }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.stat-num em {
+  color: var(--terra);
+  font-style: normal;
+}
+.stat-label {
+  font-size: var(--fs-small);
+  color: rgba(244,239,231,0.65);
+  max-width: 22ch;
+}
+@media (max-width: 900px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: var(--sp-6); }
+  .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr; gap: var(--sp-5); }
+  .stat { border-left: 0; padding-left: 0; border-top: 1px solid var(--line-dark); padding-top: var(--sp-5); }
+  .stat:first-child { border-top: 0; padding-top: 0; }
+}
+
+/* ============================================================
+   MANIFESTO (editorial split)
+   ============================================================ */
+.manifesto {
+  background: var(--paper);
+  padding: var(--sp-10) 0;
+}
+.manifesto-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-8);
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .manifesto-grid { grid-template-columns: 1fr 1fr; gap: var(--sp-9); }
+}
+.manifesto-visual {
+  position: relative;
+  aspect-ratio: 4/5;
+  border-radius: var(--r-md);
+  perspective: 1800px;
+  cursor: grab;
+}
+.manifesto-visual-inner {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  animation: house-showcase 10s ease-in-out infinite;
+  animation-play-state: paused;
+  background:
+    /* Sky gradient at top */
+    linear-gradient(180deg, #4A5259 0%, #2B3238 22%, #171B1F 100%),
+    #171B1F;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+}
+.manifesto-visual:hover .manifesto-visual-inner {
+  animation-play-state: running;
+}
+.manifesto-visual:hover {
+  cursor: grabbing;
+}
+@keyframes house-showcase {
+  0%   { transform: rotateY(-14deg) rotateX(2deg); }
+  50%  { transform: rotateY(14deg) rotateX(-2deg); }
+  100% { transform: rotateY(-14deg) rotateX(2deg); }
+}
+.manifesto-hint {
+  position: absolute;
+  left: 50%;
+  bottom: -32px;
+  transform: translateX(-50%);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone-2);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  opacity: 0.7;
+}
+.manifesto-hint svg { width: 14px; height: 14px; }
+@media (prefers-reduced-motion: reduce) {
+  .manifesto-visual-inner { animation: none !important; }
+}
+.manifesto-visual-inner::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 0;
+  height: 78%;
+  background:
+    linear-gradient(90deg, transparent 62%, rgba(184,91,58,0.85) 62%, rgba(184,91,58,0.85) 66%, transparent 66%),
+    repeating-linear-gradient(90deg,
+      #1F2429 0px, #1F2429 78px,
+      #14181C 78px, #14181C 82px,
+      #1F2429 82px, #1F2429 172px,
+      #14181C 172px, #14181C 176px),
+    repeating-linear-gradient(0deg,
+      transparent 0px, transparent 140px,
+      rgba(255,255,255,0.02) 140px, rgba(255,255,255,0.02) 142px),
+    #1F2429;
+  z-index: 1;
+}
+.manifesto-visual-inner::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  bottom: 12%;
+  width: 34%;
+  height: 42%;
+  background:
+    linear-gradient(180deg, rgba(50,60,70,0.9), rgba(30,40,50,0.95)),
+    #2A3339;
+  border: 3px solid #0B0E11;
+  box-shadow:
+    inset 0 0 0 2px rgba(255,255,255,0.05),
+    0 4px 24px rgba(0,0,0,0.4);
+  z-index: 2;
+}
+.manifesto-badge {
+  position: absolute;
+  left: var(--sp-5);
+  bottom: var(--sp-5);
+  background: var(--paper);
+  border-radius: var(--r-round);
+  padding: var(--sp-3) var(--sp-5);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.manifesto-badge::before {
+  content: "";
+  width: 8px; height: 8px;
+  background: var(--terra);
+  border-radius: 50%;
+  animation: pulse 2s var(--ease-inout) infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.3); }
+}
+.manifesto-text h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-display-2);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-top: var(--sp-4);
+  line-height: 1.05;
+}
+.manifesto-text h2 em {
+  font-style: italic;
+  color: var(--terra);
+  font-weight: 400;
+}
+.manifesto-lede {
+  font-size: var(--fs-body-lg);
+  color: var(--stone);
+  margin-top: var(--sp-5);
+  line-height: 1.6;
+  max-width: 46ch;
+}
+.manifesto-props {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-5);
+  margin-top: var(--sp-7);
+  padding-top: var(--sp-6);
+  border-top: 1px solid var(--line);
+}
+.prop {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+}
+.prop-icon {
+  flex-shrink: 0;
+  width: 40px; height: 40px;
+  border-radius: var(--r-round);
+  display: grid;
+  place-items: center;
+  background: var(--terra-tint);
+  color: var(--terra-dark);
+}
+.prop-icon svg { width: 20px; height: 20px; }
+.prop-body strong {
+  display: block;
+  font-weight: 600;
+  font-size: var(--fs-body);
+}
+.prop-body p {
+  font-size: var(--fs-small);
+  color: var(--stone);
+  margin-top: 2px;
+}
+
+/* ============================================================
+   CATEGORIES (Panels / Siding / Tile)
+   ============================================================ */
+.categories {
+  background: var(--paper-2);
+  padding: var(--sp-10) 0;
+}
+.categories-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-4);
+  margin-top: var(--sp-7);
+}
+@media (min-width: 700px) {
+  .categories-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1100px) {
+  .categories-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.cat-card {
+  position: relative;
+  aspect-ratio: 3/4;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  color: var(--paper);
+  isolation: isolate;
+  cursor: pointer;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.cat-card:hover { transform: translateY(-4px); }
+.cat-card-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform var(--dur-slow) var(--ease-out);
+  z-index: -2;
+}
+.cat-card:hover .cat-card-image { transform: scale(1.05); }
+.cat-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    rgba(13,17,20,0.15) 0%,
+    rgba(13,17,20,0.25) 50%,
+    rgba(13,17,20,0.85) 100%);
+  z-index: -1;
+}
+.cat-card-body {
+  position: absolute;
+  inset: 0;
+  padding: var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.cat-card-num {
+  font-family: var(--font-display);
+  font-size: var(--fs-small);
+  letter-spacing: 0.14em;
+  opacity: 0.7;
+}
+.cat-card-foot h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.cat-card-desc {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-small);
+  opacity: 0.8;
+  max-width: 32ch;
+}
+.cat-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-5);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  padding-bottom: var(--sp-1);
+  border-bottom: 1px solid rgba(244,239,231,0.4);
+  align-self: flex-start;
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+.cat-card:hover .cat-card-cta { border-color: var(--paper); }
+.cat-card-cta svg { transition: transform var(--dur-base) var(--ease-out); }
+.cat-card:hover .cat-card-cta svg { transform: translateX(4px); }
+
+/* Category-specific backgrounds — CSS-composed material textures */
+/* Cat 1 — Фиброцементные панели (large graphite panels with vertical seams) */
+.cat-1 .cat-card-image {
+  background:
+    radial-gradient(ellipse 80% 60% at 30% 20%, rgba(184,91,58,0.10), transparent),
+    linear-gradient(180deg, rgba(30,36,42,0.4) 0%, rgba(10,14,18,0.85) 100%),
+    repeating-linear-gradient(90deg,
+      #1A2024 0px, #1A2024 158px,
+      #0E1216 158px, #0E1216 162px,
+      #1A2024 162px, #1A2024 320px,
+      #0E1216 320px, #0E1216 324px),
+    repeating-linear-gradient(0deg,
+      transparent 0px, transparent 288px,
+      rgba(255,255,255,0.03) 288px, rgba(255,255,255,0.03) 290px),
+    #1A2024;
+}
+/* Cat 2 — Виниловый сайдинг (horizontal boards, warm oak) */
+.cat-2 .cat-card-image {
+  background:
+    radial-gradient(ellipse 70% 50% at 70% 30%, rgba(184,91,58,0.08), transparent),
+    linear-gradient(180deg, rgba(40,28,20,0.3) 0%, rgba(20,14,10,0.85) 100%),
+    repeating-linear-gradient(0deg,
+      #4A3626 0px, #4A3626 34px,
+      #3B2A1E 34px, #3B2A1E 38px),
+    repeating-linear-gradient(180deg,
+      transparent 0px, transparent 6px,
+      rgba(255,255,255,0.03) 6px, rgba(255,255,255,0.03) 7px),
+    #4A3626;
+}
+/* Cat metal — Металлический сайдинг (vertical metal panels, cool graphite) */
+.cat-metal .cat-card-image {
+  background:
+    radial-gradient(ellipse 80% 60% at 30% 20%, rgba(140,180,220,0.10), transparent),
+    linear-gradient(180deg, rgba(45,55,65,0.35) 0%, rgba(15,20,25,0.90) 100%),
+    repeating-linear-gradient(90deg,
+      #3A4148 0px, #3A4148 128px,
+      #2C333A 128px, #2C333A 132px),
+    repeating-linear-gradient(180deg,
+      transparent 0px, transparent 4px,
+      rgba(255,255,255,0.03) 4px, rgba(255,255,255,0.03) 5px),
+    #3A4148;
+}
+/* Cat soffit — Софиты (light cream horizontal narrow boards under eaves) */
+.cat-soffit .cat-card-image {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 30%, rgba(184,91,58,0.08), transparent),
+    linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.65) 100%),
+    repeating-linear-gradient(0deg,
+      #E8DFC8 0px, #E8DFC8 10px,
+      #CFC3A6 10px, #CFC3A6 12px),
+    #E8DFC8;
+}
+/* Cat water — Водостоки (dark brown vertical drain pipes) */
+.cat-water .cat-card-image {
+  background:
+    radial-gradient(ellipse 80% 60% at 40% 30%, rgba(184,91,58,0.10), transparent),
+    linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.72) 100%),
+    /* Vertical pipes spaced out */
+    repeating-linear-gradient(90deg,
+      transparent 0px, transparent 84px,
+      #5C4A38 84px, #5C4A38 90px,
+      #4A3A2A 90px, #4A3A2A 96px,
+      transparent 96px, transparent 200px),
+    linear-gradient(160deg, #3A2E20 0%, #22190F 100%);
+}
+/* Cat 3 — Клинкерная плитка (brick pattern with terracotta warmth) */
+.cat-3 .cat-card-image {
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 30%, rgba(184,91,58,0.15), transparent),
+    linear-gradient(180deg, rgba(30,20,15,0.3) 0%, rgba(15,10,8,0.88) 100%),
+    /* Brick horizontal lines */
+    repeating-linear-gradient(0deg,
+      transparent 0px, transparent 26px,
+      rgba(0,0,0,0.35) 26px, rgba(0,0,0,0.35) 29px),
+    /* Brick vertical lines — offset every other row */
+    repeating-linear-gradient(90deg,
+      transparent 0px, transparent 78px,
+      rgba(0,0,0,0.30) 78px, rgba(0,0,0,0.30) 81px),
+    linear-gradient(135deg, #8B3A1F 0%, #6B2A15 100%);
+}
+
+/* ============================================================
+   CATALOG (filters + grid)
+   ============================================================ */
+.catalog {
+  background: var(--paper);
+  padding: var(--sp-10) 0;
+}
+.catalog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--sp-6);
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-8);
+}
+.catalog-head h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-display-2);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin-top: var(--sp-4);
+  max-width: 16ch;
+}
+.catalog-filters {
+  display: flex;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-6);
+  padding-bottom: var(--sp-6);
+  border-bottom: 1px solid var(--line);
+}
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+.filter-group-label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--stone-2);
+  margin-right: var(--sp-2);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--sp-4);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-round);
+  transition: all var(--dur-fast) var(--ease-out);
+  cursor: pointer;
+  color: var(--ink);
+}
+.chip:hover { border-color: var(--ink); }
+.chip.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--sp-5);
+}
+.product {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper-2);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  transition: transform var(--dur-base) var(--ease-out),
+              box-shadow var(--dur-base) var(--ease-out);
+}
+.product:hover { transform: translateY(-3px); box-shadow: var(--sh-2); }
+.product-visual {
+  aspect-ratio: 4/3;
+  background: linear-gradient(135deg, var(--mist), var(--paper-3));
+  position: relative;
+  overflow: hidden;
+}
+.product-visual .swatch {
+  position: absolute;
+  inset: 0;
+}
+.product-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.product-tag {
+  position: absolute;
+  top: var(--sp-3);
+  left: var(--sp-3);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  padding: 4px var(--sp-3);
+  border-radius: var(--r-round);
+  letter-spacing: 0.04em;
+}
+.product-tag.hit { background: var(--terra); }
+.product-body {
+  padding: var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  flex: 1;
+}
+.product-meta {
+  display: flex;
+  gap: var(--sp-2);
+  font-size: var(--fs-xs);
+  color: var(--stone-2);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+.product-name {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-top: var(--sp-1);
+}
+.product-desc {
+  font-size: var(--fs-small);
+  color: var(--stone);
+  line-height: 1.5;
+}
+.product-foot {
+  margin-top: auto;
+  padding-top: var(--sp-4);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-3);
+  border-top: 1px solid var(--line);
+}
+.product-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-5);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-round);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+.product-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.product-btn svg { width: 14px; height: 14px; }
+
+.catalog-more {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--sp-8);
+}
+
+/* Catalog note — "this is only part of the collection" callout */
+.catalog-note {
+  margin-top: var(--sp-8);
+  padding: var(--sp-7);
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--r-md);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--sp-6);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.catalog-note::before {
+  content: "";
+  position: absolute;
+  right: -10%;
+  top: -30%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(184,91,58,0.18), transparent 65%);
+  z-index: -1;
+  pointer-events: none;
+}
+.catalog-note-icon {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-round);
+  background: rgba(184,91,58,0.12);
+  color: var(--terra-light);
+  display: grid;
+  place-items: center;
+}
+.catalog-note-icon svg { width: 28px; height: 28px; }
+.catalog-note-body {
+  min-width: 0;
+}
+.catalog-note-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.catalog-note-body p {
+  margin-top: var(--sp-2);
+  color: rgba(244,239,231,0.72);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  max-width: 60ch;
+}
+.catalog-note-cta {
+  flex-shrink: 0;
+}
+@media (max-width: 900px) {
+  .catalog-note {
+    grid-template-columns: 1fr;
+    text-align: left;
+    padding: var(--sp-6);
+    gap: var(--sp-5);
+  }
+  .catalog-note-cta { justify-self: stretch; }
+  .catalog-note-cta .btn { width: 100%; }
+}
+
+/* Product material swatches (SVG-composed textures) */
+.swatch-graphite {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(0,0,0,0.2) 100%),
+    repeating-linear-gradient(90deg, #2A2E31 0px, #2A2E31 22px, #34383B 22px, #34383B 24px),
+    #2A2E31;
+}
+.swatch-cream {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.15) 0%, rgba(0,0,0,0.05) 100%),
+    repeating-linear-gradient(180deg, #F1E9DB 0px, #F1E9DB 18px, #E5DBC8 18px, #E5DBC8 20px),
+    #F1E9DB;
+}
+.swatch-forest {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0.15) 100%),
+    repeating-linear-gradient(90deg, #2D3B32 0px, #2D3B32 30px, #354439 30px, #354439 32px),
+    #2D3B32;
+}
+.swatch-anthracite {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(0,0,0,0.15) 100%),
+    repeating-linear-gradient(90deg, #3A3E42 0px, #3A3E42 40px, #464A4E 40px, #464A4E 42px),
+    #3A3E42;
+}
+.swatch-oak {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0.10) 100%),
+    repeating-linear-gradient(180deg, #6B4A32 0px, #6B4A32 22px, #7A5638 22px, #7A5638 24px),
+    #6B4A32;
+}
+.swatch-snow {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.15) 0%, rgba(0,0,0,0.04) 100%),
+    repeating-linear-gradient(180deg, #EFEBE2 0px, #EFEBE2 18px, #E1DBCC 18px, #E1DBCC 20px),
+    #EFEBE2;
+}
+.swatch-terra {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(0,0,0,0.15) 100%),
+    radial-gradient(ellipse 60px 40px at 30% 40%, rgba(0,0,0,0.15), transparent),
+    radial-gradient(ellipse 80px 50px at 70% 70%, rgba(255,255,255,0.10), transparent),
+    #B85B3A;
+}
+.swatch-clay {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0.15) 100%),
+    repeating-linear-gradient(90deg, #A24428 0px, #A24428 32px, #8B3A1F 32px, #8B3A1F 34px),
+    #A24428;
+}
+.swatch-stone {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(0,0,0,0.10) 100%),
+    radial-gradient(ellipse 100px 60px at 25% 35%, rgba(255,255,255,0.12), transparent),
+    radial-gradient(ellipse 120px 80px at 75% 65%, rgba(0,0,0,0.10), transparent),
+    #8A8378;
+}
+.swatch-iron {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(0,0,0,0.20) 100%),
+    repeating-linear-gradient(90deg, #454B50 0px, #454B50 36px, #4E5459 36px, #4E5459 38px),
+    #454B50;
+}
+
+/* ============================================================
+   PROCESS (4-step)
+   ============================================================ */
+.process {
+  background: var(--ink);
+  color: var(--paper);
+  padding: var(--sp-10) 0;
+}
+.process .section-head h2 { color: var(--paper); }
+.process .section-head p { color: rgba(244,239,231,0.7); }
+.process-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-5);
+  margin-top: var(--sp-7);
+}
+.process-grid .step {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+@media (min-width: 640px) {
+  .process-grid .step { flex-basis: calc(50% - var(--sp-5) / 2); }
+}
+@media (min-width: 1024px) {
+  .process-grid .step { flex-basis: calc(33.333% - var(--sp-5) * 2 / 3); }
+}
+@media (min-width: 1280px) {
+  .process-grid .step { flex-basis: calc(25% - var(--sp-5) * 3 / 4); }
+}
+.step {
+  padding: var(--sp-6);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--r-md);
+  position: relative;
+  transition: border-color var(--dur-base) var(--ease-out),
+              background var(--dur-base) var(--ease-out);
+}
+.step:hover {
+  border-color: var(--terra);
+  background: rgba(184,91,58,0.06);
+}
+.step-num {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--terra);
+  letter-spacing: -0.03em;
+  opacity: 0.9;
+}
+.step h3 {
+  margin-top: var(--sp-5);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.step p {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-small);
+  color: rgba(244,239,231,0.7);
+  line-height: 1.6;
+}
+.step-meta {
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--line-dark);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--terra-light);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.step-meta svg { width: 14px; height: 14px; }
+
+/* ============================================================
+   BEFORE / AFTER
+   ============================================================ */
+.beforeafter {
+  background: var(--paper);
+  padding: var(--sp-10) 0;
+}
+.ba-tabs {
+  display: flex;
+  gap: var(--sp-2);
+  margin: var(--sp-6) 0 var(--sp-6);
+  padding-bottom: var(--sp-4);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+.ba-tab {
+  padding: var(--sp-3) var(--sp-4);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--stone);
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out);
+}
+.ba-tab.active {
+  color: var(--ink);
+  border-color: var(--terra);
+}
+.ba-slider-wrap {
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  user-select: none;
+  cursor: ew-resize;
+  background: var(--ink);
+}
+.ba-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+.ba-img.after {
+  clip-path: inset(0 0 0 50%);
+  transition: clip-path 0.05s linear;
+}
+.ba-label {
+  position: absolute;
+  top: var(--sp-4);
+  padding: 6px var(--sp-4);
+  background: rgba(13,17,20,0.72);
+  color: var(--paper);
+  border-radius: var(--r-round);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+.ba-label-before { left: var(--sp-4); }
+.ba-label-after {
+  right: var(--sp-4);
+  background: var(--terra);
+}
+.ba-handle {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 3px;
+  background: var(--paper);
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 3;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.15), 0 0 40px rgba(0,0,0,0.4);
+}
+.ba-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 52px; height: 52px;
+  background: var(--paper);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+}
+.ba-knob svg { width: 22px; height: 22px; }
+.ba-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-5);
+  flex-wrap: wrap;
+  padding: var(--sp-5) 0 0;
+}
+.ba-meta h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.ba-meta-info {
+  display: flex;
+  gap: var(--sp-6);
+  color: var(--stone);
+  font-size: var(--fs-small);
+}
+.ba-meta-info strong {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* ============================================================
+   WORK IN PROGRESS — current sites
+   ============================================================ */
+.wip {
+  background: var(--paper-2);
+  padding: var(--sp-10) 0;
+}
+.wip-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-5);
+  margin-top: var(--sp-7);
+}
+@media (min-width: 700px) {
+  .wip-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  .wip-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.wip-card {
+  position: relative;
+  aspect-ratio: 4/5;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--ink-2);
+  box-shadow: 0 4px 16px rgba(13,17,20,0.08);
+  transition: transform var(--dur-base) var(--ease-out),
+              box-shadow var(--dur-base) var(--ease-out);
+}
+.wip-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(13,17,20,0.18);
+}
+.wip-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.wip-card:hover img { transform: scale(1.04); }
+.wip-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(13,17,20,0.72) 100%);
+  pointer-events: none;
+}
+.wip-tag {
+  position: absolute;
+  top: var(--sp-4);
+  left: var(--sp-4);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 6px var(--sp-4);
+  background: rgba(13,17,20,0.72);
+  color: var(--paper);
+  border-radius: var(--r-round);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  z-index: 2;
+}
+.wip-tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--terra-light);
+  border-radius: 50%;
+  animation: pulse 2s var(--ease-inout) infinite;
+}
+.wip-caption {
+  position: absolute;
+  left: var(--sp-5);
+  right: var(--sp-5);
+  bottom: var(--sp-5);
+  color: var(--paper);
+  z-index: 2;
+}
+.wip-caption h3 {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.wip-caption p {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-small);
+  color: rgba(244,239,231,0.75);
+}
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+.testimonials {
+  background: var(--paper-2);
+  padding: var(--sp-10) 0;
+}
+.tst-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-5);
+  margin-top: var(--sp-7);
+}
+@media (min-width: 800px) {
+  .tst-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.tst {
+  background: var(--paper);
+  padding: var(--sp-6);
+  border-radius: var(--r-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  border: 1px solid var(--line);
+  transition: box-shadow var(--dur-base) var(--ease-out),
+              transform var(--dur-base) var(--ease-out);
+}
+.tst:hover { box-shadow: var(--sh-2); transform: translateY(-3px); }
+.tst-stars {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--terra);
+}
+.tst-stars svg { width: 16px; height: 16px; }
+.tst-quote {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.4;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+.tst-author {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: auto;
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--line);
+}
+.tst-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--terra), var(--terra-dark));
+  color: var(--paper);
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  font-size: var(--fs-small);
+  letter-spacing: 0.05em;
+}
+.tst-author-info strong {
+  display: block;
+  font-weight: 600;
+}
+.tst-author-info span {
+  display: block;
+  font-size: var(--fs-small);
+  color: var(--stone-2);
+  margin-top: 2px;
+}
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq {
+  background: var(--paper);
+  padding: var(--sp-10) 0;
+}
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-8);
+}
+@media (min-width: 900px) {
+  .faq-grid { grid-template-columns: 1fr 1.4fr; }
+}
+.faq-side .eyebrow { margin-bottom: var(--sp-4); }
+.faq-side h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-display-2);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  max-width: 12ch;
+}
+.faq-side p {
+  margin-top: var(--sp-5);
+  color: var(--stone);
+  font-size: var(--fs-body-lg);
+  line-height: 1.6;
+  max-width: 40ch;
+}
+.faq-card-help {
+  margin-top: var(--sp-6);
+  padding: var(--sp-5);
+  background: var(--paper-2);
+  border-radius: var(--r-md);
+  display: flex;
+  gap: var(--sp-4);
+  align-items: flex-start;
+}
+.faq-card-help svg { flex-shrink: 0; color: var(--terra); }
+.faq-card-help strong { display: block; margin-bottom: var(--sp-1); }
+.faq-card-help p { margin-top: 0; font-size: var(--fs-small); color: var(--stone); }
+
+.faq-list { display: flex; flex-direction: column; }
+.faq-item {
+  border-top: 1px solid var(--line);
+}
+.faq-item:last-child { border-bottom: 1px solid var(--line); }
+.faq-q {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-5) 0;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+  transition: color var(--dur-base) var(--ease-out);
+}
+.faq-q:hover { color: var(--terra); }
+.faq-q-icon {
+  flex-shrink: 0;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+  transition: transform var(--dur-base) var(--ease-out),
+              background var(--dur-base) var(--ease-out),
+              border-color var(--dur-base) var(--ease-out),
+              color var(--dur-base) var(--ease-out);
+}
+.faq-q-icon svg { width: 16px; height: 16px; transition: transform var(--dur-base) var(--ease-out); }
+.faq-item.open .faq-q-icon {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.faq-item.open .faq-q-icon svg { transform: rotate(45deg); }
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--dur-slow) var(--ease-inout);
+}
+.faq-a-inner {
+  padding: 0 0 var(--sp-6);
+  color: var(--stone);
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  max-width: 62ch;
+}
+.faq-item.open .faq-a { max-height: 500px; }
+
+/* ============================================================
+   CONTACT FORM (замер)
+   ============================================================ */
+.contact {
+  background: var(--ink);
+  color: var(--paper);
+  padding: var(--sp-10) 0;
+  position: relative;
+  overflow: hidden;
+}
+.contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(600px 400px at 90% 100%, rgba(184,91,58,0.15), transparent 60%),
+    radial-gradient(500px 300px at 0% 0%, rgba(30,50,70,0.4), transparent 60%);
+  z-index: 0;
+  pointer-events: none;
+}
+.contact .container { position: relative; z-index: 1; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-8);
+  align-items: flex-start;
+}
+@media (min-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr 1.1fr; gap: var(--sp-9); }
+}
+.contact-left h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-display-1);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  margin-top: var(--sp-4);
+  color: var(--paper);
+}
+.contact-left h2 em {
+  color: var(--terra-light);
+  font-style: italic;
+  font-weight: 400;
+}
+.contact-lede {
+  font-size: var(--fs-body-lg);
+  color: rgba(244,239,231,0.72);
+  margin-top: var(--sp-5);
+  max-width: 40ch;
+  line-height: 1.6;
+}
+.contact-perks {
+  margin-top: var(--sp-7);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-4);
+}
+.perk {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+}
+.perk-icon {
+  flex-shrink: 0;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(184,91,58,0.15);
+  color: var(--terra-light);
+  display: grid; place-items: center;
+}
+.perk-icon svg { width: 18px; height: 18px; }
+.perk strong {
+  display: block;
+  font-weight: 600;
+  font-size: var(--fs-small);
+  letter-spacing: -0.005em;
+}
+.perk span {
+  font-size: var(--fs-xs);
+  color: rgba(244,239,231,0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+.form {
+  background: rgba(244, 239, 231, 0.03);
+  border: 1px solid var(--line-dark-strong);
+  border-radius: var(--r-md);
+  padding: var(--sp-7);
+  backdrop-filter: blur(12px);
+}
+@media (max-width: 700px) {
+  .form { padding: var(--sp-5); }
+}
+.form-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-bottom: var(--sp-5);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-4);
+}
+@media (max-width: 600px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-4);
+}
+.field label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(244,239,231,0.6);
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+.label-hint {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: rgba(244,239,231,0.35);
+  font-style: italic;
+}
+.field input, .field select, .field textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 var(--sp-4);
+  background: transparent;
+  border: 1px solid var(--line-dark-strong);
+  border-radius: var(--r-sm);
+  color: var(--paper);
+  font-size: var(--fs-body);
+  font-family: var(--font-body);
+  transition: border-color var(--dur-fast) var(--ease-out),
+              background var(--dur-fast) var(--ease-out);
+}
+.field textarea {
+  min-height: 110px;
+  padding-top: var(--sp-3);
+  resize: vertical;
+}
+.field input::placeholder, .field textarea::placeholder {
+  color: rgba(244,239,231,0.32);
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none;
+  border-color: var(--terra);
+  background: rgba(184,91,58,0.05);
+}
+.field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23F4EFE7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right var(--sp-4) center;
+  padding-right: var(--sp-8);
+}
+.field select option { background: var(--ink); color: var(--paper); }
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  font-size: var(--fs-xs);
+  color: rgba(244,239,231,0.55);
+  margin: var(--sp-4) 0;
+}
+.consent input {
+  flex-shrink: 0;
+  width: 18px; height: 18px;
+  accent-color: var(--terra);
+  margin-top: 2px;
+}
+.consent a { color: var(--terra-light); text-decoration: underline; text-underline-offset: 3px; }
+
+.form-submit {
+  display: block;
+  width: 100%;
+}
+.form-msg {
+  margin-top: var(--sp-4);
+  padding: var(--sp-4);
+  border-radius: var(--r-sm);
+  background: rgba(59,122,74,0.15);
+  border: 1px solid var(--success);
+  color: #A8E0B4;
+  font-size: var(--fs-small);
+  display: none;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.form-msg.show { display: flex; }
+.form-msg svg { flex-shrink: 0; width: 20px; height: 20px; color: var(--success); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer.foot {
+  background: #08090A;
+  color: rgba(244,239,231,0.7);
+  padding: var(--sp-9) 0 var(--sp-6);
+}
+.foot-top {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: var(--sp-8);
+  padding-bottom: var(--sp-8);
+  border-bottom: 1px solid var(--line-dark);
+}
+@media (max-width: 900px) {
+  .foot-top { grid-template-columns: 1fr 1fr; gap: var(--sp-7); }
+}
+@media (max-width: 480px) {
+  .foot-top { grid-template-columns: 1fr; }
+}
+.foot-brand p {
+  margin-top: var(--sp-4);
+  max-width: 32ch;
+  font-size: var(--fs-small);
+  line-height: 1.55;
+}
+.foot-col h4 {
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: var(--sp-4);
+}
+.foot-col ul { display: flex; flex-direction: column; gap: var(--sp-3); }
+.foot-col a { font-size: var(--fs-small); transition: color var(--dur-fast) var(--ease-out); }
+.foot-col a:hover { color: var(--terra); }
+.foot-contact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  font-size: var(--fs-small);
+}
+.foot-contact strong {
+  display: block;
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+.foot-bottom {
+  padding-top: var(--sp-5);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+  font-size: var(--fs-xs);
+  color: rgba(244,239,231,0.4);
+}
+.foot-social {
+  display: flex;
+  gap: var(--sp-2);
+}
+.foot-social a {
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line-dark-strong);
+  color: rgba(244,239,231,0.6);
+  transition: all var(--dur-fast) var(--ease-out);
+}
+.foot-social a:hover {
+  border-color: var(--terra);
+  background: var(--terra);
+  color: var(--paper);
+}
+.foot-social a svg { width: 18px; height: 18px; }
+
+/* ============================================================
+   REVEAL ANIMATION
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+  .hero-scroll-line::after { display: none; }
+}
+
+/* ============================================================
+   MAX FLOATING BUTTON
+   ============================================================ */
+.max-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px 14px 16px;
+  color: #fff;
+  background: linear-gradient(135deg, #6C5CE7 0%, #4834D4 100%);
+  border-radius: var(--r-round);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow:
+    0 10px 30px rgba(72, 52, 212, 0.35),
+    0 4px 12px rgba(13, 17, 20, 0.2),
+    inset 0 1px 0 rgba(255,255,255,0.15);
+  transition: transform var(--dur-base) var(--ease-out),
+              box-shadow var(--dur-base) var(--ease-out);
+}
+.max-fab::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  background: inherit;
+  opacity: 0.35;
+  filter: blur(14px);
+  z-index: -1;
+}
+.max-fab:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 16px 40px rgba(72, 52, 212, 0.45),
+    0 6px 18px rgba(13, 17, 20, 0.25),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.max-fab-icon {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,0.18);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.max-fab-icon svg { width: 15px; height: 15px; }
+.max-fab-label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  gap: 3px;
+}
+.max-fab-label-1 {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  opacity: 0.75;
+  text-transform: uppercase;
+}
+.max-fab-label-2 {
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+@media (max-width: 480px) {
+  .max-fab {
+    right: 16px;
+    bottom: 16px;
+    padding: 12px 18px 12px 14px;
+  }
+  .max-fab-label-1 { display: none; }
+}
+
+/* ============================================================
+   MISC
+   ============================================================ */
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- ================================================================
+   NAVIGATION
+================================================================ -->
+<header class="nav on-dark" id="nav">
+  <div class="container">
+    <a href="#" class="brand" aria-label="СибФасадМаркет — на главную">
+      <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path d="M3 12 L14 3 L25 12" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M6 17 H22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M6 22 H22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">
+        <span class="brand-name-1">СибФасадМаркет</span>
+        <span class="brand-name-2">Новосибирск</span>
+      </span>
+    </a>
+    <nav class="nav-menu" aria-label="Основная навигация">
+      <a href="#categories">Материалы</a>
+      <a href="#catalog">Каталог</a>
+      <a href="#process">Монтаж</a>
+      <a href="#gallery">Работы</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="tel:+79132063150" class="nav-phone" aria-label="Позвонить">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +7 (913) 206-31-50
+      </a>
+      <a href="#zamer" class="nav-cta">Бесплатный замер</a>
+      <button class="nav-burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <ul class="mobile-menu-list">
+    <li><a href="#categories">Материалы</a></li>
+    <li><a href="#catalog">Каталог</a></li>
+    <li><a href="#process">Монтаж</a></li>
+    <li><a href="#gallery">Работы</a></li>
+    <li><a href="#faq">Вопросы</a></li>
+  </ul>
+  <div class="mobile-menu-foot">
+    <a href="tel:+79132063150" class="btn btn-outline-light">+7 (913) 206-31-50</a>
+    <a href="https://max.ru/u/f9LHodD0cOLzHFNv3I_NrcoAoGmT9flyFNZghKDZV59dQ0-F1ABNAwTGUzY" target="_blank" rel="noopener" class="btn btn-outline-light" style="background: linear-gradient(135deg, #6C5CE7, #4834D4); border-color: transparent; color:#fff;">Написать в MAX</a>
+    <a href="#zamer" class="btn btn-primary">Бесплатный замер</a>
+  </div>
+</div>
+
+<!-- ================================================================
+   HERO
+================================================================ -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-image" aria-hidden="true"></div>
+  <div class="hero-snow" aria-hidden="true"><span class="hero-snow-mid"></span></div>
+
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div class="hero-top-item"><span>01 / 06</span><strong>Панели</strong></div>
+        <div class="hero-top-item"><span>02 / 06</span><strong>Сайдинг</strong></div>
+        <div class="hero-top-item"><span>03 / 06</span><strong>Плитка</strong></div>
+        <div class="hero-top-item"><span>04 / 06</span><strong>Софиты</strong></div>
+        <div class="hero-top-item"><span>05 / 06</span><strong>Водостоки</strong></div>
+        <div class="hero-top-item"><span>06 / 06</span><strong>Монтаж</strong></div>
+      </div>
+
+      <div class="hero-body">
+        <h1 class="hero-title reveal">
+          Фасад <br/>с <em>сибирским</em> <br/>характером
+        </h1>
+        <div class="hero-side reveal">
+          <p class="hero-sub">
+            Продажа и монтаж фасадных панелей, винилового и металлического сайдинга,
+            фасадной плитки, софитов и водосточных систем в Новосибирске.
+            Материалы испытаны на −50°C. Специалист по замерам приедет с образцами на объект.
+          </p>
+          <div class="hero-actions">
+            <a href="#zamer" class="btn btn-primary">
+              Заказать замер
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#catalog" class="btn btn-outline-light">Смотреть каталог</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-video-wrap" aria-hidden="true">
+    <video id="heroVideo" src="img/hero-video.mp4" muted playsinline preload="auto" disablepictureinpicture></video>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <span>Листайте вниз</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- ================================================================
+   STATS
+================================================================ -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat reveal">
+        <div class="stat-num">10<em>+</em></div>
+        <div class="stat-label">лет на фасадном рынке Сибири</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-num">250<em>+</em></div>
+        <div class="stat-label">объектов сданы под ключ</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-num">1 <em>год</em></div>
+        <div class="stat-label">гарантия на монтажные работы по договору</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-num">8<em>+</em></div>
+        <div class="stat-label">лет опыта у наших монтажных бригад</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+   MANIFESTO
+================================================================ -->
+<section class="manifesto">
+  <div class="container">
+    <div class="manifesto-grid">
+      <div class="manifesto-visual reveal">
+        <div class="manifesto-visual-inner">
+          <img src="img/manifesto.jpg?v=3" alt="Готовый объект СибФасадМаркет — фасадная клинкерная плитка тёмно-графитового цвета" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:3" />
+        </div>
+        <span class="manifesto-badge">
+          <span>Работаем по НСО круглый год</span>
+        </span>
+        <span class="manifesto-hint" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6"/><path d="M12 22v-6"/><path d="M2 12h6"/><path d="M22 12h-6"/><path d="M4.93 4.93l4.24 4.24"/><path d="M14.83 14.83l4.24 4.24"/><path d="M4.93 19.07l4.24-4.24"/><path d="M14.83 9.17l4.24-4.24"/></svg>
+          Наведите — покрутится
+        </span>
+      </div>
+
+      <div class="manifesto-text reveal">
+        <span class="eyebrow">О компании</span>
+        <h2>Один подрядчик — <em>весь фасад</em>.</h2>
+        <p class="manifesto-lede">
+          От первого замера до финальной приёмки — под одной крышей. Склад в Новосибирске,
+          штатные бригады, прораб на каждом объекте. Без субподрядчиков, посредников
+          и «мы вам перезвоним завтра».
+        </p>
+
+        <div class="manifesto-props">
+          <div class="prop">
+            <div class="prop-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="prop-body">
+              <strong>Гарантия 1 год</strong>
+              <p>Гарантия на монтаж по договору с чёткими сроками устранения недочётов</p>
+            </div>
+          </div>
+          <div class="prop">
+            <div class="prop-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg>
+            </div>
+            <div class="prop-body">
+              <strong>Склад</strong>
+              <p>3&nbsp;500 м² материалов в наличии. Отгрузка в день заказа</p>
+            </div>
+          </div>
+          <div class="prop">
+            <div class="prop-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="prop-body">
+              <strong>Замер за 24 часа</strong>
+              <p>Специалист приедет с образцами и уложится в смету за 1 день</p>
+            </div>
+          </div>
+          <div class="prop">
+            <div class="prop-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <div class="prop-body">
+              <strong>Проектная поддержка</strong>
+              <p>Раскладка, узлы, экспликация — на любом сложном объекте</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+   CATEGORIES
+================================================================ -->
+<section class="categories" id="categories">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Шесть направлений</span>
+      <h2>Материалы для сибирского фасада</h2>
+      <p>От бюджетного винилового сайдинга до премиальной клинкерной плитки. Плюс всё, что закрывает дом сверху: софиты, водостоки, комплектующие. Ресурс проверен на −50°C и +35°C.</p>
+    </div>
+
+    <div class="categories-grid">
+      <a href="#catalog" class="cat-card cat-1 reveal" data-filter="all">
+        <div class="cat-card-image" aria-hidden="true"></div>
+        <div class="cat-card-body">
+          <span class="cat-card-num">01 / Панели</span>
+          <div class="cat-card-foot">
+            <h3>Фасадные панели</h3>
+            <p class="cat-card-desc">Docke · Fineber · GrandLine</p>
+            <span class="cat-card-cta">
+              Смотреть каталог
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#catalog" class="cat-card cat-2 reveal" data-filter="siding">
+        <div class="cat-card-image" aria-hidden="true"></div>
+        <div class="cat-card-body">
+          <span class="cat-card-num">02 / Сайдинг</span>
+          <div class="cat-card-foot">
+            <h3>Виниловый сайдинг</h3>
+            <p class="cat-card-desc">Docke · Fineber · GrandLine · Ю-Пласт</p>
+            <span class="cat-card-cta">
+              Смотреть каталог
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#catalog" class="cat-card cat-metal reveal" data-filter="metal-siding">
+        <div class="cat-card-image" aria-hidden="true"></div>
+        <div class="cat-card-body">
+          <span class="cat-card-num">03 / Металлический сайдинг</span>
+          <div class="cat-card-foot">
+            <h3>Металлический сайдинг</h3>
+            <p class="cat-card-desc">КмК · Сибпрофиль · МеталлПрофиль</p>
+            <span class="cat-card-cta">
+              Смотреть каталог
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#catalog" class="cat-card cat-3 reveal" data-filter="tile">
+        <div class="cat-card-image" aria-hidden="true"></div>
+        <div class="cat-card-body">
+          <span class="cat-card-num">04 / Фасадная плитка</span>
+          <div class="cat-card-foot">
+            <h3>Фасадная плитка</h3>
+            <p class="cat-card-desc">Docke · Технониколь</p>
+            <span class="cat-card-cta">
+              Смотреть каталог
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#catalog" class="cat-card cat-water reveal" data-filter="drainage">
+        <div class="cat-card-image" aria-hidden="true"></div>
+        <div class="cat-card-body">
+          <span class="cat-card-num">05 / Водостоки</span>
+          <div class="cat-card-foot">
+            <h3>Водосточные системы</h3>
+            <p class="cat-card-desc">Docke · GrandLine</p>
+            <span class="cat-card-cta">
+              Смотреть каталог
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#catalog" class="cat-card cat-soffit reveal" data-filter="soffit">
+        <div class="cat-card-image" aria-hidden="true"></div>
+        <div class="cat-card-body">
+          <span class="cat-card-num">06 / Софиты</span>
+          <div class="cat-card-foot">
+            <h3>Софиты</h3>
+            <p class="cat-card-desc" style="color: rgba(244,239,231,0.75);">Docke</p>
+            <span class="cat-card-cta">
+              Смотреть каталог
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+   CATALOG
+================================================================ -->
+<section class="catalog" id="catalog">
+  <div class="container">
+    <div class="catalog-head reveal">
+      <div>
+        <span class="eyebrow">Каталог</span>
+        <h2>Каталог материалов,<br/>подобранный для Сибири</h2>
+      </div>
+      <p style="max-width: 34ch; color: var(--stone);">
+        Отфильтруйте по типу материала — покажем только те, что подходят под ваш проект.
+      </p>
+    </div>
+
+    <div class="catalog-filters reveal">
+      <div class="filter-group">
+        <span class="filter-group-label">Тип</span>
+        <button class="chip active" data-filter-type="all">Все</button>
+        <button class="chip" data-filter-type="panel">Фасадные панели</button>
+        <button class="chip" data-filter-type="siding">Сайдинг</button>
+        <button class="chip" data-filter-type="metal-siding">Металлический сайдинг</button>
+        <button class="chip" data-filter-type="tile">Фасадная плитка</button>
+        <button class="chip" data-filter-type="soffit">Софиты</button>
+        <button class="chip" data-filter-type="drainage">Водостоки</button>
+      </div>
+    </div>
+
+    <div class="products" id="products">
+      <!-- P1 -->
+      <article class="product" data-type="panel">
+        <div class="product-visual">
+          <img src="img/panel-1.webp" alt="Docke Стандарт Алтай Графит" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Стандарт «Алтай»</span></div>
+          <h3 class="product-name">Графит</h3>
+          <p class="product-desc">Фасадная панель под камень. Глубокий графитовый оттенок.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- P2 -->
+      <article class="product" data-type="panel">
+        <div class="product-visual">
+          <img src="img/panel-2.webp" alt="Docke Стандарт Дюфур Сливочный" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Стандарт «Дюфур»</span></div>
+          <h3 class="product-name">Сливочный</h3>
+          <p class="product-desc">Фасадная панель под камень. Мягкий сливочный оттенок.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- P3 -->
+      <article class="product" data-type="panel">
+        <div class="product-visual">
+          <img src="img/panel-3.webp" alt="Docke Стандарт Сланец Шамони" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Стандарт «Сланец»</span></div>
+          <h3 class="product-name">Шамони</h3>
+          <p class="product-desc">Фасадная панель с фактурой сланца. Природный серо-бежевый.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- P4 -->
+      <article class="product" data-type="panel">
+        <div class="product-visual">
+          <img src="img/panel-4.webp" alt="Docke Стандарт Флемиш Жёлтый" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Стандарт «Флемиш»</span></div>
+          <h3 class="product-name">Жёлтый</h3>
+          <p class="product-desc">Фасадная панель под фламандский кирпич. Тёплый жёлтый.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- P5 -->
+      <article class="product" data-type="panel">
+        <div class="product-visual">
+          <img src="img/panel-5.webp" alt="Docke Премиум Берг Рубиновый" loading="lazy" />
+          <span class="product-tag hit">Хит</span>
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Премиум «Берг»</span></div>
+          <h3 class="product-name">Рубиновый</h3>
+          <p class="product-desc">Премиальная фасадная панель под скалу. Насыщенный рубиновый.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- P6 -->
+      <article class="product" data-type="panel">
+        <div class="product-visual">
+          <img src="img/panel-6.webp" alt="Docke Премиум Бург Цвет шерсти" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Премиум «Бург»</span></div>
+          <h3 class="product-name">Цвет шерсти</h3>
+          <p class="product-desc">Премиальная панель под скальный камень. Природный серо-коричневый.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- P7 -->
+      <article class="product" data-type="panel">
+        <div class="product-visual">
+          <img src="img/panel-7.webp" alt="Docke Премиум Фэлс Слоновая кость" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Премиум «Фэлс»</span></div>
+          <h3 class="product-name">Слоновая кость</h3>
+          <p class="product-desc">Премиальная панель под рваный камень. Светлый оттенок слоновой кости.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- P8 -->
+      <article class="product" data-type="panel">
+        <div class="product-visual">
+          <img src="img/panel-8.webp" alt="Docke Премиум Штейн Тёмный орех" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Премиум «Штейн»</span></div>
+          <h3 class="product-name">Тёмный орех</h3>
+          <p class="product-desc">Премиальная панель с фактурой природного камня. Тёплый ореховый.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- P9 -->
+      <article class="product" data-type="panel">
+        <div class="product-visual">
+          <img src="img/panel-9.jpg" alt="Fineber Кирпич облицовочный 3D Керамический чёрный" loading="lazy" />
+          <span class="product-tag">Новинка</span>
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Fineber</span> · <span>Кирпич 3D</span></div>
+          <h3 class="product-name">Керамический чёрный</h3>
+          <p class="product-desc">Облицовочный кирпич с 3D-фактурой. Глубокий чёрный керамический.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- P10 -->
+      <article class="product" data-type="panel">
+        <div class="product-visual">
+          <img src="img/panel-10.jpg" alt="Fineber Кирпич клинкер Асфальт" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Fineber</span> · <span>Клинкер</span></div>
+          <h3 class="product-name">Асфальт</h3>
+          <p class="product-desc">Панель под клинкерный кирпич. Тёмно-серый асфальтовый оттенок.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- P11 -->
+      <article class="product" data-type="panel">
+        <div class="product-visual">
+          <img src="img/panel-11.jpg" alt="Fineber Кирпич Баварский Терракотовый" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Fineber</span> · <span>Кирпич баварский</span></div>
+          <h3 class="product-name">Терракотовый</h3>
+          <p class="product-desc">Панель под баварский кирпич. Терракотовый оттенок с игрой тонов.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- P12 -->
+      <article class="product" data-type="panel">
+        <div class="product-visual">
+          <img src="img/panel-12.jpg" alt="Fineber Камень природный Песочный" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Fineber</span> · <span>Камень природный</span></div>
+          <h3 class="product-name">Песочный</h3>
+          <p class="product-desc">Панель под природный камень. Тёплый песочный оттенок.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 1 -->
+      <article class="product" data-type="siding">
+        <div class="product-visual">
+          <img src="img/siding-1.webp" alt="Docke Стандарт Ёлочка Голубика" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Стандарт</span></div>
+          <h3 class="product-name">«Ёлочка» Голубика</h3>
+          <p class="product-desc">Виниловый сайдинг с профилем «ёлочка». Нежно-голубой оттенок.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 12 -->
+      <article class="product" data-type="siding">
+        <div class="product-visual">
+          <img src="img/siding-2.webp" alt="Docke Премиум Блок-хаус Капучино" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Премиум «Блок-хаус»</span></div>
+          <h3 class="product-name">Капучино</h3>
+          <p class="product-desc">Виниловый блок-хаус под цельное бревно. Тёплый капучиновый оттенок.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 13 -->
+      <article class="product" data-type="siding">
+        <div class="product-visual">
+          <img src="img/siding-3.webp" alt="Docke Премиум Брус Сандал" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Премиум «Брус»</span></div>
+          <h3 class="product-name">Сандал</h3>
+          <p class="product-desc">Виниловый сайдинг под клеёный брус. Насыщенный сандаловый тон.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 14 -->
+      <article class="product" data-type="siding">
+        <div class="product-visual">
+          <img src="img/siding-4.webp" alt="Docke Премиум Вертикальный Графит" loading="lazy" />
+          <span class="product-tag">Новинка</span>
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Премиум «Вертикальный»</span></div>
+          <h3 class="product-name">Графит</h3>
+          <p class="product-desc">Современный вертикальный сайдинг. Глубокий графитовый цвет.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 15 -->
+      <article class="product" data-type="siding">
+        <div class="product-visual">
+          <img src="img/siding-5.webp" alt="Docke Люкс Блок-хаус Кедр" loading="lazy" />
+          <span class="product-tag hit">Хит</span>
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Люкс «Блок-хаус»</span></div>
+          <h3 class="product-name">Кедр</h3>
+          <p class="product-desc">Премиальный блок-хаус под кедровое дерево. Матовая фактура.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 16 -->
+      <article class="product" data-type="siding">
+        <div class="product-visual">
+          <img src="img/siding-6.webp" alt="Docke Люкс Брус Миндаль" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Люкс «Брус»</span></div>
+          <h3 class="product-name">Миндаль</h3>
+          <p class="product-desc">Виниловый брус тёплого миндального оттенка. Класс люкс.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 17 -->
+      <article class="product" data-type="siding">
+        <div class="product-visual">
+          <img src="img/siding-7.webp" alt="Docke Люкс Роки Кедровый орех" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Люкс «Роки»</span></div>
+          <h3 class="product-name">Кедровый орех</h3>
+          <p class="product-desc">Цокольный сайдинг «под камень». Фактура рваного природного камня.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 18 -->
+      <article class="product" data-type="siding">
+        <div class="product-visual">
+          <img src="img/siding-8.jpg" alt="Fineber Дачный Лён" loading="lazy" />
+          <span class="product-tag">Эконом</span>
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Fineber</span> · <span>Дачный</span></div>
+          <h3 class="product-name">Лён</h3>
+          <p class="product-desc">Виниловый сайдинг эконом-класса. Спокойный льняной цвет.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 19 -->
+      <article class="product" data-type="siding">
+        <div class="product-visual">
+          <img src="img/siding-9.jpg" alt="Fineber Стандарт Бежевый" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Fineber</span> · <span>Стандарт</span></div>
+          <h3 class="product-name">Бежевый</h3>
+          <p class="product-desc">Классический бежевый винил. Стандартный корабельный профиль.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 20 -->
+      <article class="product" data-type="siding">
+        <div class="product-visual">
+          <img src="img/siding-10.jpg" alt="Fineber Брус Серо-голубой" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Fineber</span> · <span>«Брус»</span></div>
+          <h3 class="product-name">Серо-голубой</h3>
+          <p class="product-desc">Виниловый брус холодного серо-голубого тона.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 21 -->
+      <article class="product" data-type="siding">
+        <div class="product-visual">
+          <img src="img/siding-11.webp" alt="Docke Стандарт Корабельная доска Крем-брюле" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Стандарт «Корабельная доска»</span></div>
+          <h3 class="product-name">Крем-брюле</h3>
+          <p class="product-desc">Классический сайдинг «корабельная доска». Мягкий кремовый тон.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 22 -->
+      <article class="product" data-type="siding">
+        <div class="product-visual">
+          <img src="img/siding-12.webp" alt="Docke Премиум Корабельная доска Капучино" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Премиум «Корабельная доска»</span></div>
+          <h3 class="product-name">Капучино</h3>
+          <p class="product-desc">Премиальная «корабельная доска» пастельной серии. Тёплый капучиновый.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 23 -->
+      <article class="product" data-type="siding">
+        <div class="product-visual">
+          <img src="img/siding-13.webp" alt="Docke Люкс Бергарт Лесной фундук" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Люкс «Бергарт»</span></div>
+          <h3 class="product-name">Лесной фундук</h3>
+          <p class="product-desc">Цокольный сайдинг под камень. Природный оттенок лесного фундука.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 24 -->
+      <article class="product" data-type="siding">
+        <div class="product-visual">
+          <img src="img/siding-14.jpg" alt="Ю-Пласт Тимберблок Рейка фасадная Угольный" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Ю-Пласт</span> · <span>Тимберблок «Рейка фасадная»</span></div>
+          <h3 class="product-name">Угольный</h3>
+          <p class="product-desc">Вертикальная рейка под дерево. Глубокий угольно-чёрный оттенок.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 25 -->
+      <article class="product" data-type="siding">
+        <div class="product-visual">
+          <img src="img/siding-15.jpg" alt="Ю-Пласт Тимберблок Рейка фасадная Орех тёмный" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Ю-Пласт</span> · <span>Тимберблок «Рейка фасадная»</span></div>
+          <h3 class="product-name">Орех тёмный</h3>
+          <p class="product-desc">Вертикальная рейка под дерево. Тёплый насыщенный орех.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 26 -->
+      <article class="product" data-type="siding">
+        <div class="product-visual">
+          <img src="img/siding-16.png" alt="Ю-Пласт Тимберблок Планкен Янтарный" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Ю-Пласт</span> · <span>Тимберблок «Планкен»</span></div>
+          <h3 class="product-name">Янтарный</h3>
+          <p class="product-desc">Сайдинг «планкен» под массив. Тёплый янтарный тон.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 27 -->
+      <article class="product" data-type="siding">
+        <div class="product-visual">
+          <img src="img/siding-17.png" alt="Ю-Пласт Тимберблок Планкен Седой" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Ю-Пласт</span> · <span>Тимберблок «Планкен»</span></div>
+          <h3 class="product-name">Седой</h3>
+          <p class="product-desc">Сайдинг «планкен» под массив. Благородный серый оттенок.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 28 -->
+      <article class="product" data-type="siding">
+        <div class="product-visual">
+          <img src="img/siding-18.jpg" alt="GrandLine Сайдинг вертикальный Стандарт Белый" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>GrandLine</span> · <span>Стандарт «Вертикальный»</span></div>
+          <h3 class="product-name">Белый</h3>
+          <p class="product-desc">Вертикальный сайдинг. Классический чистый белый цвет.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 29 -->
+      <article class="product" data-type="siding">
+        <div class="product-visual">
+          <img src="img/siding-19.jpg" alt="GrandLine Сайдинг Блок-хаус Стандарт Ванильный" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>GrandLine</span> · <span>Стандарт «Блок-хаус»</span></div>
+          <h3 class="product-name">Ванильный</h3>
+          <p class="product-desc">Блок-хаус под цельное бревно. Тёплый ванильный оттенок.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 30 -->
+      <article class="product" data-type="siding">
+        <div class="product-visual">
+          <img src="img/siding-20.jpg" alt="GrandLine Сайдинг Архитектурный планкен Tundra Карельская береза" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>GrandLine</span> · <span>Tundra «Планкен»</span></div>
+          <h3 class="product-name">Карельская берёза</h3>
+          <p class="product-desc">Архитектурный планкен под массив. Природный оттенок карельской берёзы.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 31 -->
+      <article class="product" data-type="siding">
+        <div class="product-visual">
+          <img src="img/siding-21.jpg" alt="GrandLine Сайдинг Натурал-брус Tundra Клён" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>GrandLine</span> · <span>Tundra «Натурал-брус»</span></div>
+          <h3 class="product-name">Клён</h3>
+          <p class="product-desc">Натурал-брус под массив. Тёплый золотистый оттенок клёна.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- S1 -->
+      <article class="product" data-type="soffit">
+        <div class="product-visual">
+          <img src="img/soffit-1.webp" alt="Docke Софит Стандарт с центральной перфорацией Графит" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Стандарт «Софит»</span></div>
+          <h3 class="product-name">Графит</h3>
+          <p class="product-desc">Софит с центральной перфорацией. Глубокий графитовый оттенок.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- S2 -->
+      <article class="product" data-type="soffit">
+        <div class="product-visual">
+          <img src="img/soffit-2.webp" alt="Docke Софит Стандарт Полная перфорация Пломбир" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Стандарт «Софит»</span></div>
+          <h3 class="product-name">Пломбир</h3>
+          <p class="product-desc">Софит с полной перфорацией. Классический кремово-белый оттенок.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- S3 -->
+      <article class="product" data-type="soffit">
+        <div class="product-visual">
+          <img src="img/soffit-3.webp" alt="Docke Софит Стандарт с центральной перфорацией Каштан" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Стандарт «Софит»</span></div>
+          <h3 class="product-name">Каштан</h3>
+          <p class="product-desc">Софит с центральной перфорацией. Тёплый каштановый оттенок.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- S4 -->
+      <article class="product" data-type="soffit">
+        <div class="product-visual">
+          <img src="img/soffit-4.webp" alt="Docke Софит Стандарт с центральной перфорацией Шоколад" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Стандарт «Софит»</span></div>
+          <h3 class="product-name">Шоколад</h3>
+          <p class="product-desc">Софит с центральной перфорацией. Насыщенный шоколадный тон.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- T1 -->
+      <article class="product" data-type="tile">
+        <div class="product-visual">
+          <img src="img/tile-1.webp" alt="Docke Фасадная плитка Премиум Клинкер Серый" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Премиум «Клинкер»</span></div>
+          <h3 class="product-name">Серый</h3>
+          <p class="product-desc">Клинкерная фасадная плитка. Классический серый тон.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- T2 -->
+      <article class="product" data-type="tile">
+        <div class="product-visual">
+          <img src="img/tile-2.webp" alt="Docke Фасадная плитка Премиум Клинкер Вагаси" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Премиум «Клинкер»</span></div>
+          <h3 class="product-name">Вагаси</h3>
+          <p class="product-desc">Клинкерная фасадная плитка. Мягкий японский оттенок «вагаси».</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- T3 -->
+      <article class="product" data-type="tile">
+        <div class="product-visual">
+          <img src="img/tile-3.webp" alt="Docke Фасадная плитка Премиум Брик Халва" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Премиум «Брик»</span></div>
+          <h3 class="product-name">Халва</h3>
+          <p class="product-desc">Фасадная плитка под кирпич. Тёплый оттенок халвы.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- T4 -->
+      <article class="product" data-type="tile">
+        <div class="product-visual">
+          <img src="img/tile-4.webp" alt="Docke Фасадная плитка Премиум Брик Песчаный" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Премиум «Брик»</span></div>
+          <h3 class="product-name">Песчаный</h3>
+          <p class="product-desc">Фасадная плитка под кирпич. Природный песчаный оттенок.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- T5 -->
+      <article class="product" data-type="tile">
+        <div class="product-visual">
+          <img src="img/tile-5.webp" alt="Docke Фасадная плитка Премиум Брик Зрелый каштан" loading="lazy" />
+          <span class="product-tag hit">Хит</span>
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Премиум «Брик»</span></div>
+          <h3 class="product-name">Зрелый каштан</h3>
+          <p class="product-desc">Фасадная плитка под кирпич. Насыщенный тёмный каштановый тон.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- T6 -->
+      <article class="product" data-type="tile">
+        <div class="product-visual">
+          <img src="img/tile-6.webp" alt="Docke Фасадная плитка Стандарт Брик Бежевый" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Стандарт «Брик»</span></div>
+          <h3 class="product-name">Бежевый</h3>
+          <p class="product-desc">Фасадная плитка под кирпич. Классический бежевый тон.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- T7 -->
+      <article class="product" data-type="tile">
+        <div class="product-visual">
+          <img src="img/tile-7.webp" alt="Docke Фасадная плитка Стандарт Брик Серый" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Стандарт «Брик»</span></div>
+          <h3 class="product-name">Серый</h3>
+          <p class="product-desc">Фасадная плитка под кирпич. Спокойный серый оттенок.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- T8 -->
+      <article class="product" data-type="tile">
+        <div class="product-visual">
+          <img src="img/tile-8.webp" alt="Docke Фасадная плитка Стандарт Брик Красный" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Стандарт «Брик»</span></div>
+          <h3 class="product-name">Красный</h3>
+          <p class="product-desc">Фасадная плитка под кирпич. Насыщенный красно-кирпичный оттенок.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- D1 -->
+      <article class="product" data-type="drainage">
+        <div class="product-visual">
+          <img src="img/drain-1.png" alt="Docke Водосточная система Стандарт Красный" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Стандарт «Водосток»</span></div>
+          <h3 class="product-name">Красный</h3>
+          <p class="product-desc">Водосточная система из ПВХ. Классический бордово-красный.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- D2 -->
+      <article class="product" data-type="drainage">
+        <div class="product-visual">
+          <img src="img/drain-2.png" alt="Docke Водосточная система Люкс Карбон" loading="lazy" />
+          <span class="product-tag hit">Хит</span>
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Люкс «Водосток»</span></div>
+          <h3 class="product-name">Карбон</h3>
+          <p class="product-desc">Премиальный водосток с матовым покрытием цвета карбон.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- D3 -->
+      <article class="product" data-type="drainage">
+        <div class="product-visual">
+          <img src="img/drain-3.png" alt="Docke Водосточная система Премиум Пломбир" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Премиум «Водосток»</span></div>
+          <h3 class="product-name">Пломбир</h3>
+          <p class="product-desc">Водосточная система пастельной серии. Мягкий кремово-белый.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- D4 -->
+      <article class="product" data-type="drainage">
+        <div class="product-visual">
+          <img src="img/drain-4.png" alt="Docke Водосточная система Премиум Шоколад" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Docke</span> · <span>Премиум «Водосток»</span></div>
+          <h3 class="product-name">Шоколад</h3>
+          <p class="product-desc">Водосточная система пастельной серии. Насыщенный шоколадный.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="catalog-note reveal">
+      <div class="catalog-note-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+      </div>
+      <div class="catalog-note-body">
+        <h3>Показана только часть коллекций</h3>
+        <p>
+          В каждой линейке Docke и Fineber — десятки цветов и фактур, которые мы не смогли поместить на страницу.
+          Полный каталог с актуальными коллекциями и техническими характеристиками вышлем в ответ на вашу заявку.
+        </p>
+      </div>
+      <div class="catalog-note-cta">
+        <a href="#zamer" class="btn btn-primary">
+          Запросить полный каталог
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+   PROCESS
+================================================================ -->
+<section class="process" id="process">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Как мы работаем</span>
+      <h2>Семь шагов<br/>от замера до сдачи</h2>
+      <p>Без сюрпризов в смете. Все этапы фиксируются в договоре с точными сроками.</p>
+    </div>
+
+    <div class="process-grid">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <h3>Замер</h3>
+        <p>Специалист приезжает с образцами, замеряет фасад и обсуждает материалы. Бесплатно и без обязательств.</p>
+        <div class="step-meta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          24 часа
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <h3>Расчёт</h3>
+        <p>Готовим детальную смету с точным количеством материала. Фиксируем цену на 7 дней.</p>
+        <div class="step-meta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          2–3 дня
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <h3>Визуализация</h3>
+        <p>Делаем визуализацию вашего дома по фото с выбранным материалом. Видно результат до заказа.</p>
+        <div class="step-meta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          1–2 дня
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <h3>Договор</h3>
+        <p>Заключаем договор на поставку материала и монтаж. С фиксированной сметой, сроками и обязательствами сторон.</p>
+        <div class="step-meta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          По завершении расчёта и согласования
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-num">05</div>
+        <h3>Доставка</h3>
+        <p>Доставляем материал при наличии на складе в течение 1–2 дней. По Новосибирску и НСО.</p>
+        <div class="step-meta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          1–2 дня
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-num">06</div>
+        <h3>Монтаж</h3>
+        <p>Профессиональные бригады с опытом от 8+ лет.</p>
+        <div class="step-meta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          10–25 дней
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-num">07</div>
+        <h3>Гарантия</h3>
+        <p>По завершении монтажа подписываем акт приёмки, который даёт гарантию на монтаж 1 год.</p>
+        <div class="step-meta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          1 год
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+   BEFORE / AFTER
+================================================================ -->
+<section class="beforeafter" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Работы</span>
+      <h2>До и после.<br/>Потяните за ручку</h2>
+      <p>Три реальных объекта в НСО: Рыбачий, Пригородные просторы, Бердск. Все фото сделаны нашим прорабом на объекте, без ретуши.</p>
+    </div>
+
+    <div class="ba-tabs" role="tablist">
+      <button class="ba-tab active" role="tab" aria-selected="true" data-ba="0">Дом, Рыбачий</button>
+      <button class="ba-tab" role="tab" aria-selected="false" data-ba="1">Дом, Пригородные просторы</button>
+      <button class="ba-tab" role="tab" aria-selected="false" data-ba="2">Дача, Бердск</button>
+    </div>
+
+    <div class="ba-slider-wrap reveal" id="baSlider">
+      <div class="ba-img before" id="baBefore" style="background-image: url('img/ba2-before.jpg');"></div>
+      <div class="ba-img after" id="baAfter" style="background-image: url('img/ba2-after.jpg');"></div>
+      <span class="ba-label ba-label-before">До</span>
+      <span class="ba-label ba-label-after">После</span>
+      <div class="ba-handle" id="baHandle">
+        <div class="ba-knob">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/><polyline points="9 6 3 12 9 18" opacity="0"/><path d="M9 12 L15 12" opacity="0"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="ba-meta reveal">
+      <div>
+        <h3 id="baTitle">Дом, Рыбачий</h3>
+        <p style="color: var(--stone); font-size: var(--fs-small); margin-top: 4px;" id="baDesc">
+          Металлический сайдинг «корабельная доска» под тёмное дерево. Работы шли зимой при температуре —22°C.
+        </p>
+      </div>
+      <div class="ba-meta-info">
+        <div>Площадь<strong id="baArea">60 м²</strong></div>
+        <div>Срок<strong id="baTerm">3 дня</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+   WORK IN PROGRESS
+================================================================ -->
+<section class="wip" id="wip">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Съёмка с площадки</span>
+      <h2>Процесс монтажа</h2>
+      <p>Фото с реальных объектов на этапе монтажа. Без ретуши и постановки — как выглядит работа наших бригад изнутри.</p>
+    </div>
+
+    <div class="wip-grid">
+      <article class="wip-card reveal">
+        <img src="img/wip-1.jpg" alt="Монтаж фасадных панелей под камень" loading="lazy" />
+        <span class="wip-tag">Монтаж</span>
+        <div class="wip-caption">
+          <h3>Фасадные панели под камень</h3>
+          <p>Установка подсистемы и монтаж по обрешётке</p>
+        </div>
+      </article>
+
+      <article class="wip-card reveal">
+        <img src="img/wip-2.jpg" alt="Монтаж фасадных панелей" loading="lazy" />
+        <span class="wip-tag">Монтаж</span>
+        <div class="wip-caption">
+          <h3>Фасадные панели</h3>
+          <p>Утепление и установка направляющих</p>
+        </div>
+      </article>
+
+      <article class="wip-card reveal">
+        <img src="img/wip-3.jpg" alt="Монтаж подсистемы под виниловый сайдинг" loading="lazy" />
+        <span class="wip-tag">Монтаж</span>
+        <div class="wip-caption">
+          <h3>Подсистема под сайдинг</h3>
+          <p>Монтаж каркаса под финишный виниловый слой</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+   TESTIMONIALS
+================================================================ -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Отзывы</span>
+      <h2>Что говорят<br/>наши клиенты</h2>
+      <p>Ниже — реальные отзывы. Полные версии с фото до/после — на карточках 2ГИС и Яндекс.Картах.</p>
+    </div>
+
+    <div class="tst-grid">
+      <article class="tst reveal">
+        <div class="tst-stars" aria-label="5 из 5">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.845 1.418 8.264L12 19.771l-7.418 4.088L6 15.595 0 9.75l8.332-1.595z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.845 1.418 8.264L12 19.771l-7.418 4.088L6 15.595 0 9.75l8.332-1.595z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.845 1.418 8.264L12 19.771l-7.418 4.088L6 15.595 0 9.75l8.332-1.595z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.845 1.418 8.264L12 19.771l-7.418 4.088L6 15.595 0 9.75l8.332-1.595z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.845 1.418 8.264L12 19.771l-7.418 4.088L6 15.595 0 9.75l8.332-1.595z"/></svg>
+        </div>
+        <p class="tst-quote">«Специалист приехал с сумкой образцов — и наконец увидели, чем отличается сайдинг от фасадных панелей. Смета осталась без изменений».</p>
+        <div class="tst-author">
+          <div class="tst-avatar">АК</div>
+          <div class="tst-author-info">
+            <strong>Алексей Крылов</strong>
+            <span>Коттедж, Академгородок · 2025</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="tst reveal">
+        <div class="tst-stars" aria-label="5 из 5">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.845 1.418 8.264L12 19.771l-7.418 4.088L6 15.595 0 9.75l8.332-1.595z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.845 1.418 8.264L12 19.771l-7.418 4.088L6 15.595 0 9.75l8.332-1.595z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.845 1.418 8.264L12 19.771l-7.418 4.088L6 15.595 0 9.75l8.332-1.595z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.845 1.418 8.264L12 19.771l-7.418 4.088L6 15.595 0 9.75l8.332-1.595z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.845 1.418 8.264L12 19.771l-7.418 4.088L6 15.595 0 9.75l8.332-1.595z"/></svg>
+        </div>
+        <p class="tst-quote">«Отопление зимой упало на четверть. Плюс дом визуально стал другой — соседи спрашивают, кто делал».</p>
+        <div class="tst-author">
+          <div class="tst-avatar">МЖ</div>
+          <div class="tst-author-info">
+            <strong>Мария Жукова</strong>
+            <span>Термопанели, Кудряшовский · 2024</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="tst reveal">
+        <div class="tst-stars" aria-label="5 из 5">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.845 1.418 8.264L12 19.771l-7.418 4.088L6 15.595 0 9.75l8.332-1.595z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.845 1.418 8.264L12 19.771l-7.418 4.088L6 15.595 0 9.75l8.332-1.595z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.845 1.418 8.264L12 19.771l-7.418 4.088L6 15.595 0 9.75l8.332-1.595z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.845 1.418 8.264L12 19.771l-7.418 4.088L6 15.595 0 9.75l8.332-1.595z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.845 1.418 8.264L12 19.771l-7.418 4.088L6 15.595 0 9.75l8.332-1.595z"/></svg>
+        </div>
+        <p class="tst-quote">«Бригада работала под дождём — не сорвали сроки. В чате присылали фото каждый день. Так работать должны все».</p>
+        <div class="tst-author">
+          <div class="tst-avatar">ДС</div>
+          <div class="tst-author-info">
+            <strong>Дмитрий Соловьёв</strong>
+            <span>Сайдинг, Ордынское · 2024</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+   FAQ
+================================================================ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="faq-grid">
+      <div class="faq-side reveal">
+        <span class="eyebrow">Вопросы</span>
+        <h2>Часто спрашивают</h2>
+        <p>
+          Собрали самые популярные вопросы за 10 лет. Не нашли свой?
+          Специалист ответит по телефону или в мессенджере.
+        </p>
+        <div class="faq-card-help">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <div>
+            <strong>Позвоните или напишите</strong>
+            <p>+7 (913) 206-31-50<br/>Ежедневно 8:00 — 21:00</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span>Работаете ли зимой? Не боитесь мороза?</span>
+            <span class="faq-q-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            Да, мы работаем круглый год, включая −15°C. При особо низких температурах смещаем график так, чтобы гарантировать выполнение сроков.
+          </div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span>Какой материал выбрать для сибирского климата?</span>
+            <span class="faq-q-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            Для наших зим оптимально: фасадные панели или качественный виниловый сайдинг с UV-стабилизаторами. Клинкер и керамогранит — эталон долговечности, но стоит гораздо дороже.
+          </div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span>От чего зависит стоимость фасада?</span>
+            <span class="faq-q-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            Стоимость зависит от материала (винил, металл, клинкер), площади фасада, количества окон, сложности геометрии и утепления. Точную цифру даст замер и составление сметы. Смета фиксируется на 7 дней.
+          </div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span>Как оформлена гарантия на монтаж?</span>
+            <span class="faq-q-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            Гарантия на монтажные работы — 1 год. Прописана в договоре и акте приёмки-сдачи объекта. Отдельно действует заводская гарантия на сам материал от 24 до 50 лет.
+          </div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span>Можно ли купить материал без монтажа?</span>
+            <span class="faq-q-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            Да. Продаём материал отдельно с бесплатной раскладкой и расчётом на объекте. Условия по стоимости обсуждаются индивидуально с учётом объёма и комплекта.
+          </div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span>Какие районы обслуживаете?</span>
+            <span class="faq-q-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            Новосибирск и вся НСО. Регулярно работаем в Академгородке, Кудряшовском, Мочище, Криводановке, Ордынском, Бердске, Искитиме, Толмачёво. Выезд в дальние районы — по договорённости.
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+   CONTACT / ЗАМЕР
+================================================================ -->
+<section class="contact" id="zamer">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left reveal">
+        <span class="eyebrow" style="color: var(--terra-light);">Бесплатный замер</span>
+        <h2>Специалист приедет<br/>за <em>24 часа</em>.</h2>
+        <p class="contact-lede">
+          С образцами материалов. Замер, консультация и предварительная
+          смета — без предоплаты и обязательств.
+        </p>
+        <div class="contact-perks">
+          <div class="perk">
+            <div class="perk-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <strong>Бесплатно</strong>
+              <span>Замер и консультация</span>
+            </div>
+          </div>
+          <div class="perk">
+            <div class="perk-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <strong>24 часа</strong>
+              <span>От звонка до выезда</span>
+            </div>
+          </div>
+          <div class="perk">
+            <div class="perk-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div>
+              <strong>7 дней</strong>
+              <span>Фиксация цены в смете</span>
+            </div>
+          </div>
+          <div class="perk">
+            <div class="perk-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <strong>1 год</strong>
+              <span>Гарантия на монтаж по договору</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form class="form reveal" id="zamerForm" action="https://formsubmit.co/sfm54@yandex.ru" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="Новая заявка на замер — sibfasadmarket" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_next" id="fNext" value="" />
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+        <div class="form-title">Заявка на замер</div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="fName">Имя</label>
+            <input type="text" id="fName" name="Имя" placeholder="Как к вам обращаться" autocomplete="given-name" required />
+          </div>
+          <div class="field">
+            <label for="fPhone">Телефон</label>
+            <input type="tel" id="fPhone" name="Телефон" placeholder="+7 (___) ___-__-__" autocomplete="tel" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="fType">Материал <span class="label-hint">не обязательно</span></label>
+            <select id="fType" name="Материал">
+              <option value="">Выберите материал</option>
+              <option value="Фасадные панели">Фасадные панели</option>
+              <option value="Виниловый сайдинг">Виниловый сайдинг</option>
+              <option value="Металлический сайдинг">Металлический сайдинг</option>
+              <option value="Фасадная плитка">Фасадная плитка</option>
+              <option value="Софиты">Софиты</option>
+              <option value="Водосточные системы">Водосточные системы</option>
+              <option value="Ещё не решил">Ещё не решил</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fArea">Площадь фасада, м² <span class="label-hint">не обязательно</span></label>
+            <input type="number" id="fArea" name="Площадь, м²" placeholder="Например, 180" min="1" max="10000" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fComment">Комментарий <span class="label-hint">не обязательно</span></label>
+          <textarea id="fComment" name="Комментарий" placeholder="Что вас интересует? Есть проект? Расскажите."></textarea>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" required id="fConsent" />
+          <span>Согласен на обработку персональных данных согласно <a href="#">политике конфиденциальности</a>. Форма не является публичной офертой.</span>
+        </label>
+
+        <button type="submit" class="btn btn-primary form-submit">
+          Отправить заявку
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+
+        <div class="form-msg" id="formMsg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Заявка принята. Специалист перезвонит в течение часа.</span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+   FOOTER
+================================================================ -->
+<footer class="foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#" class="brand" style="color: var(--paper);">
+          <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M3 12 L14 3 L25 12" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6 17 H22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M6 22 H22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-name">
+            <span class="brand-name-1">СибФасадМаркет</span>
+            <span class="brand-name-2" style="opacity: 0.5;">Новосибирск</span>
+          </span>
+        </a>
+        <p>
+          Продажа и монтаж фасадных материалов в Новосибирске и НСО с 2015 года.
+          Материалы, проверенные сибирским климатом.
+        </p>
+      </div>
+
+      <div class="foot-col">
+        <h4>Материалы</h4>
+        <ul>
+          <li><a href="#catalog">Фасадные панели</a></li>
+          <li><a href="#catalog">Виниловый сайдинг</a></li>
+          <li><a href="#catalog">Керамическая плитка</a></li>
+          <li><a href="#catalog">Термопанели</a></li>
+          <li><a href="#catalog">Аксессуары</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h4>Услуги</h4>
+        <ul>
+          <li><a href="#zamer">Замер</a></li>
+          <li><a href="#zamer">Монтаж под ключ</a></li>
+          <li><a href="#process">Проектная поддержка</a></li>
+          <li><a href="#faq">Гарантийное обслуживание</a></li>
+          <li><a href="#gallery">Наши работы</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h4>Контакты</h4>
+        <div class="foot-contact">
+          <a href="tel:+79132063150"><strong style="white-space: nowrap;">+7&nbsp;(913)&nbsp;206‑31‑50</strong></a>
+          <a href="mailto:sfm54@yandex.ru">sfm54@yandex.ru</a>
+          <span style="opacity: 0.6;">Пн–Вс: 8:00 — 21:00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2015 — 2026 СибФасадМаркет. Все права защищены.</span>
+      <div class="foot-social" aria-label="Соцсети">
+        <a href="https://t.me/+79132063150" target="_blank" rel="noopener" aria-label="Написать в Telegram">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5L1.5 11.5c-.8.3-.8 1.4 0 1.7l4.9 1.7 1.9 6.1c.2.6 1 .8 1.4.3l2.8-3 5.4 4c.6.4 1.4 0 1.5-.7L23 4.9c.2-.9-.7-1.7-1.5-1.4zM9.6 15.3l-.5 3.6-1.4-4.6L18.4 7.6 9.6 15.3z"/></svg>
+        </a>
+        <a href="https://wa.me/79132063150" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.46 1.32 4.96L2.05 22l5.24-1.37c1.45.79 3.08 1.21 4.75 1.21 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.11.82.83-3.04-.2-.31c-.83-1.32-1.26-2.85-1.26-4.4 0-4.54 3.69-8.24 8.24-8.24 4.54 0 8.24 3.69 8.24 8.24 0 4.54-3.7 8.26-8.24 8.26zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.83-.2-.48-.4-.42-.55-.42-.14-.01-.31-.01-.47-.01-.16 0-.42.06-.64.31-.22.25-.83.81-.83 1.99 0 1.17.85 2.3.97 2.46.12.17 1.67 2.55 4.05 3.58.57.24 1 .39 1.35.5.57.18 1.08.16 1.49.1.46-.07 1.4-.57 1.6-1.12.2-.55.2-1.02.14-1.12-.06-.1-.22-.16-.47-.28z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- MAX floating button -->
+<a href="https://max.ru/u/f9LHodD0cOLzHFNv3I_NrcoAoGmT9flyFNZghKDZV59dQ0-F1ABNAwTGUzY" class="max-fab" target="_blank" rel="noopener" aria-label="Написать нам в MAX">
+  <span class="max-fab-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+  </span>
+  <span class="max-fab-label">
+    <span class="max-fab-label-1">Написать в</span>
+    <span class="max-fab-label-2">MAX</span>
+  </span>
+</a>
+
+<script>
+/* ================================================================
+   HERO VIDEO — smooth ping-pong (forward then reverse) without cuts
+================================================================ */
+(() => {
+  const video = document.getElementById('heroVideo');
+  if (!video) return;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) { video.pause(); return; }
+
+  let direction = 1;
+  let lastTs = 0;
+  let rafId = null;
+  let forwardMode = true;
+  let ended = false;
+
+  const startForward = () => {
+    forwardMode = true;
+    video.playbackRate = 1;
+    video.play().catch(() => {});
+  };
+
+  const startReverse = () => {
+    forwardMode = false;
+    video.pause();
+    lastTs = performance.now();
+    const step = (now) => {
+      const dt = Math.min((now - lastTs) / 1000, 0.05);
+      lastTs = now;
+      const nextTime = video.currentTime - dt;
+      if (nextTime <= 0.02) {
+        video.currentTime = 0;
+        startForward();
+      } else {
+        video.currentTime = nextTime;
+        rafId = requestAnimationFrame(step);
+      }
+    };
+    rafId = requestAnimationFrame(step);
+  };
+
+  video.addEventListener('loadedmetadata', () => {
+    video.currentTime = 0;
+    startForward();
+  });
+  video.addEventListener('ended', () => {
+    if (forwardMode) startReverse();
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (rafId) cancelAnimationFrame(rafId);
+      video.pause();
+    } else {
+      if (forwardMode) video.play().catch(() => {});
+      else startReverse();
+    }
+  });
+})();
+
+/* ================================================================
+   NAVIGATION
+================================================================ */
+const nav = document.getElementById('nav');
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+function updateNav() {
+  const heroHeight = window.innerHeight - 100;
+  if (window.scrollY > heroHeight) {
+    nav.classList.add('scrolled');
+    nav.classList.remove('on-dark');
+  } else {
+    nav.classList.remove('scrolled');
+    nav.classList.add('on-dark');
+  }
+}
+window.addEventListener('scroll', updateNav, { passive: true });
+updateNav();
+
+burger.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+
+mobileMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  });
+});
+
+/* ================================================================
+   REVEAL ON SCROLL
+================================================================ */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -80px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ================================================================
+   CATALOG FILTERS
+================================================================ */
+const state = { type: 'all' };
+const products = document.querySelectorAll('#products .product');
+
+function applyFilters() {
+  products.forEach(p => {
+    const okType = state.type === 'all' || p.dataset.type === state.type;
+    p.classList.toggle('hidden', !okType);
+  });
+}
+
+document.querySelectorAll('[data-filter-type]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-filter-type]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.type = btn.dataset.filterType;
+    applyFilters();
+  });
+});
+
+/* ================================================================
+   BEFORE / AFTER SLIDER
+================================================================ */
+const baData = [
+  {
+    before: 'img/ba2-before.jpg',
+    after: 'img/ba2-after.jpg',
+    title: 'Дом, Рыбачий',
+    desc: 'Металлический сайдинг «корабельная доска» под тёмное дерево. Работы шли зимой при температуре —22°C.',
+    area: '60 м²', term: '3 дня'
+  },
+  {
+    before: 'img/ba3-before.jpg',
+    after: 'img/ba3-after.jpg',
+    title: 'Дом, Пригородные просторы',
+    desc: 'Металлический сайдинг «брус» цвета RAL 7009 — фронтон и боковые стороны второго этажа. Первый этаж (кирпичный цоколь) клиента остался без изменений.',
+    area: '70 м²', term: '7 дней'
+  },
+  {
+    before: 'img/ba1-before.jpg',
+    after: 'img/ba1-after.jpg',
+    title: 'Дача, Бердск',
+    desc: 'Виниловый сайдинг Docke «Корабельная доска» цвета «Сливки» поверх старой деревянной обшивки. С утеплением фасада.',
+    area: '125 м²', term: '17 дней'
+  }
+];
+
+const baWrap = document.getElementById('baSlider');
+const baBefore = document.getElementById('baBefore');
+const baAfter = document.getElementById('baAfter');
+const baHandle = document.getElementById('baHandle');
+const baTitle = document.getElementById('baTitle');
+const baDesc = document.getElementById('baDesc');
+const baArea = document.getElementById('baArea');
+const baTerm = document.getElementById('baTerm');
+let baPos = 50;
+let baDragging = false;
+
+function setBaPos(pct) {
+  pct = Math.max(0, Math.min(100, pct));
+  baPos = pct;
+  baAfter.style.clipPath = `inset(0 0 0 ${pct}%)`;
+  baHandle.style.left = `${pct}%`;
+}
+
+function baPointerMove(e) {
+  if (!baDragging) return;
+  const rect = baWrap.getBoundingClientRect();
+  const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+  setBaPos((x / rect.width) * 100);
+}
+
+baWrap.addEventListener('mousedown', (e) => {
+  baDragging = true;
+  baPointerMove(e);
+});
+baWrap.addEventListener('touchstart', (e) => {
+  baDragging = true;
+  baPointerMove(e);
+}, { passive: true });
+window.addEventListener('mousemove', baPointerMove);
+window.addEventListener('touchmove', baPointerMove, { passive: true });
+window.addEventListener('mouseup', () => baDragging = false);
+window.addEventListener('touchend', () => baDragging = false);
+
+document.querySelectorAll('.ba-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.ba-tab').forEach(t => {
+      t.classList.remove('active');
+      t.setAttribute('aria-selected', 'false');
+    });
+    tab.classList.add('active');
+    tab.setAttribute('aria-selected', 'true');
+    const idx = parseInt(tab.dataset.ba, 10);
+    const d = baData[idx];
+    baBefore.style.backgroundImage = `url('${d.before}')`;
+    baAfter.style.backgroundImage = `url('${d.after}')`;
+    baTitle.textContent = d.title;
+    baDesc.textContent = d.desc;
+    baArea.textContent = d.area;
+    baTerm.textContent = d.term;
+    setBaPos(50);
+  });
+});
+
+setBaPos(50);
+
+/* ================================================================
+   FAQ ACCORDION
+================================================================ */
+document.querySelectorAll('.faq-item').forEach(item => {
+  const btn = item.querySelector('.faq-q');
+  btn.addEventListener('click', () => {
+    const open = item.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+    document.querySelectorAll('.faq-item').forEach(other => {
+      if (other !== item) {
+        other.classList.remove('open');
+        other.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+});
+
+/* ================================================================
+   PHONE MASK
+================================================================ */
+const phoneInput = document.getElementById('fPhone');
+phoneInput.addEventListener('input', (e) => {
+  let v = e.target.value.replace(/\D/g, '');
+  if (v.startsWith('8')) v = '7' + v.slice(1);
+  if (!v.startsWith('7')) v = '7' + v;
+  v = v.slice(0, 11);
+  let out = '+7';
+  if (v.length > 1) out += ' (' + v.slice(1, 4);
+  if (v.length >= 5) out += ') ' + v.slice(4, 7);
+  if (v.length >= 8) out += '-' + v.slice(7, 9);
+  if (v.length >= 10) out += '-' + v.slice(9, 11);
+  e.target.value = out;
+});
+
+/* ================================================================
+   FORM SUBMIT
+================================================================ */
+const form = document.getElementById('zamerForm');
+const formMsg = document.getElementById('formMsg');
+
+/* Set _next redirect to current page with success hash */
+const fNext = document.getElementById('fNext');
+if (fNext) {
+  const base = window.location.origin + window.location.pathname;
+  fNext.value = base + '?sent=1#success';
+}
+
+form.addEventListener('submit', (e) => {
+  const required = ['fName', 'fPhone', 'fConsent'];
+  let ok = true;
+  required.forEach(id => {
+    const el = document.getElementById(id);
+    const bad = el.type === 'checkbox' ? !el.checked : !el.value.trim();
+    if (bad) {
+      el.style.borderColor = 'var(--danger)';
+      ok = false;
+    } else {
+      el.style.borderColor = '';
+    }
+  });
+  if (!ok) {
+    e.preventDefault();
+    const firstBad = required.map(id => document.getElementById(id))
+      .find(el => el.type === 'checkbox' ? !el.checked : !el.value.trim());
+    if (firstBad) firstBad.focus();
+    return;
+  }
+
+  const submitBtn = form.querySelector('button[type=submit]');
+  submitBtn.setAttribute('disabled', 'true');
+  submitBtn.innerHTML = 'Отправляем…';
+  /* Native submit will POST to formsubmit.co and redirect back via _next */
+});
+
+/* Show success card if returning from FormSubmit */
+if (window.location.search.includes('sent=1') || window.location.hash === '#success') {
+  window.addEventListener('load', () => {
+    document.getElementById('zamer').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => {
+      formMsg.classList.add('show');
+      setTimeout(() => {
+        formMsg.classList.remove('show');
+        history.replaceState(null, '', window.location.pathname);
+      }, 10000);
+    }, 500);
+  });
+}
+</script>
+</body>
+</html>
