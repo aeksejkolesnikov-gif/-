@@ -1044,85 +1044,65 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .cat-card-cta svg { transition: transform var(--dur-base) var(--ease-out); }
 .cat-card:hover .cat-card-cta svg { transform: translateX(4px); }
 
-/* Category-specific backgrounds — CSS-composed material textures */
-/* Cat 1 — Фиброцементные панели (large graphite panels with vertical seams) */
+/* Category-specific backgrounds */
+/* Cat 1 — Фасадные панели (real photo of panel samples) */
 .cat-1 .cat-card-image {
-  background:
-    radial-gradient(ellipse 80% 60% at 30% 20%, rgba(184,91,58,0.10), transparent),
-    linear-gradient(180deg, rgba(30,36,42,0.4) 0%, rgba(10,14,18,0.85) 100%),
-    repeating-linear-gradient(90deg,
-      #1A2024 0px, #1A2024 158px,
-      #0E1216 158px, #0E1216 162px,
-      #1A2024 162px, #1A2024 320px,
-      #0E1216 320px, #0E1216 324px),
-    repeating-linear-gradient(0deg,
-      transparent 0px, transparent 288px,
-      rgba(255,255,255,0.03) 288px, rgba(255,255,255,0.03) 290px),
-    #1A2024;
+  background-color: #1E1B17;
+  background-image:
+    linear-gradient(180deg, rgba(30,27,23,0.20) 0%, rgba(30,27,23,0.30) 50%, rgba(15,12,10,0.85) 100%),
+    url("img/cat-panel.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
-/* Cat 2 — Виниловый сайдинг (horizontal boards, warm oak) */
+/* Cat 2 — Виниловый сайдинг (real photo of siding samples) */
 .cat-2 .cat-card-image {
-  background:
-    radial-gradient(ellipse 70% 50% at 70% 30%, rgba(184,91,58,0.08), transparent),
-    linear-gradient(180deg, rgba(40,28,20,0.3) 0%, rgba(20,14,10,0.85) 100%),
-    repeating-linear-gradient(0deg,
-      #4A3626 0px, #4A3626 34px,
-      #3B2A1E 34px, #3B2A1E 38px),
-    repeating-linear-gradient(180deg,
-      transparent 0px, transparent 6px,
-      rgba(255,255,255,0.03) 6px, rgba(255,255,255,0.03) 7px),
-    #4A3626;
+  background-color: #1B2028;
+  background-image:
+    linear-gradient(180deg, rgba(27,32,40,0.20) 0%, rgba(27,32,40,0.30) 50%, rgba(12,15,20,0.85) 100%),
+    url("img/cat-siding.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
-/* Cat metal — Металлический сайдинг (vertical metal panels, cool graphite) */
+/* Cat metal — Металлический сайдинг (real photo of metal siding samples) */
 .cat-metal .cat-card-image {
-  background:
-    radial-gradient(ellipse 80% 60% at 30% 20%, rgba(140,180,220,0.10), transparent),
-    linear-gradient(180deg, rgba(45,55,65,0.35) 0%, rgba(15,20,25,0.90) 100%),
-    repeating-linear-gradient(90deg,
-      #3A4148 0px, #3A4148 128px,
-      #2C333A 128px, #2C333A 132px),
-    repeating-linear-gradient(180deg,
-      transparent 0px, transparent 4px,
-      rgba(255,255,255,0.03) 4px, rgba(255,255,255,0.03) 5px),
-    #3A4148;
+  background-color: #1E252B;
+  background-image:
+    linear-gradient(180deg, rgba(30,37,43,0.20) 0%, rgba(30,37,43,0.30) 50%, rgba(15,18,22,0.85) 100%),
+    url("img/cat-metal.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
-/* Cat soffit — Софиты (light cream horizontal narrow boards under eaves) */
+/* Cat soffit — Софиты (real photo of soffit panels) */
 .cat-soffit .cat-card-image {
-  background:
-    radial-gradient(ellipse 80% 60% at 50% 30%, rgba(184,91,58,0.08), transparent),
-    linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.65) 100%),
-    repeating-linear-gradient(0deg,
-      #E8DFC8 0px, #E8DFC8 10px,
-      #CFC3A6 10px, #CFC3A6 12px),
-    #E8DFC8;
+  background-color: #26221D;
+  background-image:
+    linear-gradient(180deg, rgba(38,34,29,0.15) 0%, rgba(38,34,29,0.30) 45%, rgba(15,13,10,0.85) 100%),
+    url("img/cat-soffit.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
-/* Cat water — Водостоки (dark brown vertical drain pipes) */
+/* Cat water — Водостоки (real photo of drainage components) */
 .cat-water .cat-card-image {
-  background:
-    radial-gradient(ellipse 80% 60% at 40% 30%, rgba(184,91,58,0.10), transparent),
-    linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.72) 100%),
-    /* Vertical pipes spaced out */
-    repeating-linear-gradient(90deg,
-      transparent 0px, transparent 84px,
-      #5C4A38 84px, #5C4A38 90px,
-      #4A3A2A 90px, #4A3A2A 96px,
-      transparent 96px, transparent 200px),
-    linear-gradient(160deg, #3A2E20 0%, #22190F 100%);
+  background-color: #221A14;
+  background-image:
+    linear-gradient(180deg, rgba(34,26,20,0.15) 0%, rgba(34,26,20,0.30) 45%, rgba(15,11,8,0.85) 100%),
+    url("img/cat-drain.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
-/* Cat 3 — Клинкерная плитка (brick pattern with terracotta warmth) */
+/* Cat 3 — Фасадная плитка (real photo of brick tile textures) */
 .cat-3 .cat-card-image {
   background:
-    radial-gradient(ellipse 90% 60% at 50% 30%, rgba(184,91,58,0.15), transparent),
-    linear-gradient(180deg, rgba(30,20,15,0.3) 0%, rgba(15,10,8,0.88) 100%),
-    /* Brick horizontal lines */
-    repeating-linear-gradient(0deg,
-      transparent 0px, transparent 26px,
-      rgba(0,0,0,0.35) 26px, rgba(0,0,0,0.35) 29px),
-    /* Brick vertical lines — offset every other row */
-    repeating-linear-gradient(90deg,
-      transparent 0px, transparent 78px,
-      rgba(0,0,0,0.30) 78px, rgba(0,0,0,0.30) 81px),
-    linear-gradient(135deg, #8B3A1F 0%, #6B2A15 100%);
+    linear-gradient(180deg, rgba(20,14,10,0.05) 0%, rgba(20,14,10,0.35) 55%, rgba(13,10,8,0.75) 100%),
+    url("img/cat-tile.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 /* ============================================================
@@ -1648,7 +1628,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .wip-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (min-width: 1024px) {
-  .wip-grid { grid-template-columns: repeat(3, 1fr); }
+  .wip-grid { grid-template-columns: repeat(4, 1fr); }
 }
 .wip-card {
   position: relative;
@@ -2438,7 +2418,7 @@ footer.foot {
         <h2>Один подрядчик — <em>весь фасад</em>.</h2>
         <p class="manifesto-lede">
           От первого замера до финальной приёмки — под одной крышей. Склад в Новосибирске,
-          штатные бригады, прораб на каждом объекте. Без субподрядчиков, посредников
+          профессиональные монтажники с опытом 8+ лет. Без субподрядчиков, посредников
           и «мы вам перезвоним завтра».
         </p>
 
@@ -2493,7 +2473,7 @@ footer.foot {
     <div class="section-head reveal">
       <span class="eyebrow">Шесть направлений</span>
       <h2>Материалы для сибирского фасада</h2>
-      <p>От бюджетного винилового сайдинга до премиальной клинкерной плитки. Плюс всё, что закрывает дом сверху: софиты, водостоки, комплектующие. Ресурс проверен на −50°C и +35°C.</p>
+      <p>От бюджетного винилового сайдинга до премиальной клинкерной плитки. Плюс всё, что необходимо для полной комплектации объекта. Ресурс проверен на −50°C и +35°C.</p>
     </div>
 
     <div class="categories-grid">
@@ -2828,6 +2808,169 @@ footer.foot {
           <div class="product-meta"><span>Fineber</span> · <span>Камень природный</span></div>
           <h3 class="product-name">Песочный</h3>
           <p class="product-desc">Панель под природный камень. Тёплый песочный оттенок.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- P13 -->
+      <article class="product" data-type="panel">
+        <div class="product-visual">
+          <img src="img/panel-13.png" alt="GrandLine Состаренный кирпич Классик Песочный" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>GrandLine</span> · <span>Классик «Состаренный кирпич»</span></div>
+          <h3 class="product-name">Песочный</h3>
+          <p class="product-desc">Панель под состаренный кирпич. Тёплый песочный оттенок с игрой тонов.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- P14 -->
+      <article class="product" data-type="panel">
+        <div class="product-visual">
+          <img src="img/panel-14.png" alt="GrandLine Состаренный кирпич Дизайн Графит" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>GrandLine</span> · <span>Дизайн «Состаренный кирпич»</span></div>
+          <h3 class="product-name">Графит</h3>
+          <p class="product-desc">Панель под состаренный кирпич. Глубокий графитовый оттенок.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- P15 -->
+      <article class="product" data-type="panel">
+        <div class="product-visual">
+          <img src="img/panel-15.png" alt="GrandLine Крупный камень Классик Молочный" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>GrandLine</span> · <span>Классик «Крупный камень»</span></div>
+          <h3 class="product-name">Молочный</h3>
+          <p class="product-desc">Панель под крупный камень. Мягкий молочный оттенок.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- P16 -->
+      <article class="product" data-type="panel">
+        <div class="product-visual">
+          <img src="img/panel-16.png" alt="GrandLine Сланец Дизайн+ Рожь" loading="lazy" />
+          <span class="product-tag">Новинка</span>
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>GrandLine</span> · <span>Дизайн+ «Сланец»</span></div>
+          <h3 class="product-name">Рожь</h3>
+          <p class="product-desc">Панель под сланец. Тёплый ржаной оттенок с фактурой скалы.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- P17 -->
+      <article class="product" data-type="panel">
+        <div class="product-visual">
+          <img src="img/panel-17.png" alt="GrandLine Колотый камень Классик Шоколад" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>GrandLine</span> · <span>Классик «Колотый камень»</span></div>
+          <h3 class="product-name">Шоколад</h3>
+          <p class="product-desc">Панель под колотый камень. Насыщенный шоколадный тон.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- P18 -->
+      <article class="product" data-type="panel">
+        <div class="product-visual">
+          <img src="img/panel-18.jpg" alt="Fineber Скол Тёмно-коричневый" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Fineber</span> · <span>«Скол»</span></div>
+          <h3 class="product-name">Тёмно-коричневый</h3>
+          <p class="product-desc">Панель под скол камня. Глубокий тёмно-коричневый.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- P19 -->
+      <article class="product" data-type="panel">
+        <div class="product-visual">
+          <img src="img/panel-19.jpg" alt="Fineber Блок Тёмно-серый" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Fineber</span> · <span>«Блок»</span></div>
+          <h3 class="product-name">Тёмно-серый</h3>
+          <p class="product-desc">Панель «блок» с фактурой природного камня. Тёмно-серый.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- P20 -->
+      <article class="product" data-type="panel">
+        <div class="product-visual">
+          <img src="img/panel-20.jpg" alt="Fineber Доломит Бежевый" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Fineber</span> · <span>«Доломит»</span></div>
+          <h3 class="product-name">Бежевый</h3>
+          <p class="product-desc">Панель под доломит. Классический бежевый.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- P21 -->
+      <article class="product" data-type="panel">
+        <div class="product-visual">
+          <img src="img/panel-21.jpg" alt="Fineber Камень дикий Жемчужный" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Fineber</span> · <span>«Камень дикий»</span></div>
+          <h3 class="product-name">Жемчужный</h3>
+          <p class="product-desc">Панель под дикий камень. Светлый жемчужный оттенок с игрой тонов.</p>
           <div class="product-foot">
             <button class="product-btn">
               К расчёту
@@ -3209,6 +3352,151 @@ footer.foot {
           <div class="product-meta"><span>GrandLine</span> · <span>Tundra «Натурал-брус»</span></div>
           <h3 class="product-name">Клён</h3>
           <p class="product-desc">Натурал-брус под массив. Тёплый золотистый оттенок клёна.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- M1 -->
+      <article class="product" data-type="metal-siding">
+        <div class="product-visual">
+          <img src="img/msiding-1.jpg" alt="Металлический сайдинг Брус Золотой дуб" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Металл</span> · <span>«Брус»</span></div>
+          <h3 class="product-name">Золотой дуб</h3>
+          <p class="product-desc">Металлический сайдинг под брус. Тёплый оттенок золотого дуба.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- M2 -->
+      <article class="product" data-type="metal-siding">
+        <div class="product-visual">
+          <img src="img/msiding-2.jpg" alt="Металлический сайдинг Брус RAL 6005" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Металл</span> · <span>«Брус»</span></div>
+          <h3 class="product-name">RAL 6005</h3>
+          <p class="product-desc">Металлический сайдинг под брус. Глубокий тёмно-зелёный.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- M3 -->
+      <article class="product" data-type="metal-siding">
+        <div class="product-visual">
+          <img src="img/msiding-3.jpg" alt="Металлический сайдинг Корабельная доска RAL 1014" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Металл</span> · <span>«Корабельная доска»</span></div>
+          <h3 class="product-name">RAL 1014</h3>
+          <p class="product-desc">Металлический сайдинг «корабельная доска». Классический слоновая кость.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- M4 -->
+      <article class="product" data-type="metal-siding">
+        <div class="product-visual">
+          <img src="img/msiding-4.jpg" alt="Металлический сайдинг Брус Сосна" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Металл</span> · <span>«Брус»</span></div>
+          <h3 class="product-name">Сосна</h3>
+          <p class="product-desc">Металлический сайдинг под брус. Природный оттенок сосны.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- M5 -->
+      <article class="product" data-type="metal-siding">
+        <div class="product-visual">
+          <img src="img/msiding-5.jpg" alt="Металлический сайдинг Бревно Морёный дуб" loading="lazy" />
+          <span class="product-tag hit">Хит</span>
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Металл</span> · <span>«Бревно»</span></div>
+          <h3 class="product-name">Морёный дуб</h3>
+          <p class="product-desc">Металлический сайдинг под бревно. Насыщенный тёмный оттенок морёного дуба.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- M6 -->
+      <article class="product" data-type="metal-siding">
+        <div class="product-visual">
+          <img src="img/msiding-6.jpg" alt="Металлический сайдинг Евробрус Античный дуб" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Металл</span> · <span>«Евробрус»</span></div>
+          <h3 class="product-name">Античный дуб</h3>
+          <p class="product-desc">Металлический евробрус. Благородный оттенок античного дуба.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- M7 -->
+      <article class="product" data-type="metal-siding">
+        <div class="product-visual">
+          <img src="img/msiding-7.jpg" alt="Металлический сайдинг Евробрус Кедр" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Металл</span> · <span>«Евробрус»</span></div>
+          <h3 class="product-name">Кедр</h3>
+          <p class="product-desc">Металлический евробрус. Тёплый оттенок кедра.</p>
+          <div class="product-foot">
+            <button class="product-btn">
+              К расчёту
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- M8 -->
+      <article class="product" data-type="metal-siding">
+        <div class="product-visual">
+          <img src="img/msiding-8.jpg" alt="Металлический сайдинг Бревно Орех" loading="lazy" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span>Металл</span> · <span>«Бревно»</span></div>
+          <h3 class="product-name">Орех</h3>
+          <p class="product-desc">Металлический сайдинг под бревно. Тёплый насыщенный ореховый тон.</p>
           <div class="product-foot">
             <button class="product-btn">
               К расчёту
@@ -3700,6 +3988,15 @@ footer.foot {
           <p>Монтаж каркаса под финишный виниловый слой</p>
         </div>
       </article>
+
+      <article class="wip-card reveal">
+        <img src="img/wip-4.jpg" alt="Металлический сайдинг Корабельная доска RAL 1014 — монтаж завершён" loading="lazy" />
+        <span class="wip-tag">Готово</span>
+        <div class="wip-caption">
+          <h3>Металлический сайдинг</h3>
+          <p>«Корабельная доска» RAL 1014 — монтаж завершён</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -3854,7 +4151,7 @@ footer.foot {
             </span>
           </button>
           <div class="faq-a"><div class="faq-a-inner">
-            Да. Продаём материал отдельно с бесплатной раскладкой и расчётом на объекте. Условия по стоимости обсуждаются индивидуально с учётом объёма и комплекта.
+            Да. Продаём материал отдельно с бесплатной раскладкой и расчётом на объекте. Условия по стоимости обсуждаются индивидуально с учётом объёма и комплектации.
           </div></div>
         </div>
 
